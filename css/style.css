@@ -221,6 +221,7 @@ h1, h2, h3 { color: var(--secondary); font-weight: 800; letter-spacing: -0.03em;
     width: max-content;
 }
 .badge-live { background: #DCFCE7; color: #166534; }
+.badge-ready { background: #E0F2FE; color: #0369A1; }
 .badge-flagship {
     background: linear-gradient(135deg, #0056D2, #7C3AED);
     color: #fff;

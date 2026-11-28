@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexWave Tech | Software House, WMS & AI Indonesia</title>
     <meta name="description" content="Software house Indonesia untuk custom software, WMS/ERP, web dan mobile app, serta AI automation praktis agar bisnis bekerja lebih mudah dan cepat.">
-    <meta name="keywords" content="software house Indonesia, jasa custom software development, jasa pembuatan software perusahaan, sistem manajemen gudang WMS, AI automation Indonesia, jasa pembuatan web app, chatbot WhatsApp bisnis, pengembangan aplikasi custom, software WMS gudang logistik, transformasi digital bisnis, NexWave Tech">
+    <meta name="keywords" content="software house Indonesia, jasa custom software development, jasa pembuatan software perusahaan, sistem manajemen gudang WMS, AI automation Indonesia, jasa pembuatan web app, AI workflow automation, pengembangan aplikasi custom, software WMS gudang logistik, transformasi digital bisnis, NexWave Tech">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="NexWave Tech">
     <meta name="geo.region" content="ID">
@@ -96,7 +96,7 @@
           "name": "Apa saja layanan utama NexWave Tech?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kami menyediakan jasa pembuatan software custom, sistem manajemen gudang (WMS), AI automation, chatbot WhatsApp, pengembangan web & mobile app, serta integrasi enterprise system."
+            "text": "Kami menyediakan jasa pembuatan software custom, sistem manajemen gudang (WMS), AI workflow automation, pengembangan web & mobile app, serta integrasi sistem operasional perusahaan."
           }
         },
         {
@@ -431,8 +431,8 @@
                 </div>
                 <div class="service-card">
                     <div class="s-icon-wrap"><i data-lucide="bot"></i></div>
-                    <h4>AI Automation & Chatbot</h4>
-                    <p>Implementasi AI agent dan automasi proses bisnis untuk perusahaan. Layanan mencakup chatbot WhatsApp bisnis 24/7, workflow automation, dan integrasi LLM untuk meningkatkan produktivitas tim Anda.</p>
+                    <h4>AI Agents & Workflow Automation</h4>
+                    <p>Implementasi AI agent praktis, otomatisasi proses bisnis, dan integrasi AI langsung ke sistem operasional untuk meningkatkan produktivitas tim Anda.</p>
                 </div>
             </div>
         </div>
@@ -476,8 +476,8 @@
         <div class="container">
             <div class="section-header">
                 <span class="badge">Portfolio</span>
-                <h2>Produk <span class="text-accent">Unggulan</span> yang Telah Berjalan</h2>
-                <p>Pilihan produk dan demo aktif yang menunjukkan cara kami menyelesaikan masalah operasional, layanan pelanggan, dan knowledge work.</p>
+                <h2>Produk dan <span class="text-accent">Solusi Siap Pakai</span></h2>
+                <p>Pilihan platform aktif dan sistem operasional siap demo untuk kebutuhan agensi, gudang, F&B, edukasi, dan mobile.</p>
             </div>
             <div class="products-grid is-limited" id="productsGrid"></div>
             <div class="products-actions">
@@ -545,7 +545,7 @@
                 <div class="faq-item">
                     <h4>Apa saja layanan utama NexWave Tech? <span class="faq-arrow">▾</span></h4>
                     <div class="faq-answer">
-                        <p>Kami menyediakan jasa pembuatan software custom, sistem manajemen gudang (WMS/ERP), AI automation & chatbot WhatsApp bisnis, pengembangan web & mobile app, serta integrasi enterprise system untuk berbagai skala perusahaan.</p>
+                        <p>Kami menyediakan jasa pembuatan software custom, sistem manajemen gudang (WMS/ERP), AI workflow automation, pengembangan web & mobile app, serta integrasi sistem operasional untuk berbagai skala perusahaan.</p>
                     </div>
                 </div>
                 <div class="faq-item">
@@ -668,7 +668,7 @@
                         <label class="form-label" style="font-weight:600;font-size:15px;margin-bottom:8px;display:block;">Jelaskan Ide / Kebutuhan Proyek Anda:</label>
                         <textarea id="quotePrompt" class="form-input" rows="4" placeholder="Contoh: Saya butuh aplikasi kasir POS untuk toko retail dengan barcode scan, cetak struk, manajemen stok, dan dashboard penjualan real-time..." style="resize:vertical;min-height:110px;padding:14px;font-size:14px;border-radius:12px;" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block" id="calcSubmitBtn">⚡ Generate AI Estimate Now</button>
+                    <button type="submit" class="btn btn-primary btn-block" id="calcSubmitBtn">⚡ Buat Estimasi AI Sekarang</button>
                 </form>
                 <div id="quoteResultBox" class="quote-result-box" style="display:none;">
                     <div class="result-badge">✓ AI Architecture Analysis Complete</div>
@@ -793,7 +793,7 @@
             }
 
             function getIcon(t) {
-                const icons = { travel:'✈️', finance:'📊', forum:'📰', ai:'🤖', pos:'💳', warehouse:'📦', lms:'🎓', next:'✨' };
+                const icons = { travel:'✈️', finance:'📊', forum:'📰', ai:'🤖', pos:'💳', warehouse:'📦', lms:'🎓', next:'✨', project:'🎯' };
                 return icons[t] || '🚀';
             }
 
@@ -811,10 +811,10 @@
                     const link = p.link || '#';
                     const isWa = link.startsWith('action:wa');
                     const href = isWa ? '#' : safeUrl(link);
-                    const waMsg = link === 'action:wa_agent'
-                        ? 'Halo, saya tertarik dan ingin berbicara mengenai WhatsApp AI Agent.'
-                        : 'Halo, saya ingin diskusi mengenai custom project untuk masalah bisnis saya.';
-                    const clickAttr = isWa ? `onclick="openContact('wa', event, '${waMsg}')"` : '';
+                    const waMsg = link === 'action:wa_product'
+                        ? `Halo NexWave Tech, saya tertarik dan ingin meminta demo untuk ${p.title}.`
+                        : 'Halo NexWave Tech, saya ingin diskusi mengenai custom project untuk kebutuhan bisnis saya.';
+                    const waDataAttr = isWa ? `data-wa-msg="${escapeHtml(waMsg)}"` : '';
                     const features = (p.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
 
                     return `<div class="product-card ${isFeat ? 'card-featured' : (isReq ? 'card-highlight' : '')}">
@@ -826,10 +826,19 @@
                             <p class="p-desc">${desc}</p>
                             <ul class="product-features">${features}</ul>
                         </div>
-                        <a href="${href}" ${clickAttr} class="btn ${p.comingSoon ? 'btn-outline' : (isReq || isFeat ? 'btn-accent' : 'btn-primary')}" ${p.comingSoon ? 'aria-disabled="true" tabindex="-1"' : (isWa ? '' : 'target="_blank" rel="noopener noreferrer"')}>${btnText}</a>
+                        <a href="${href}" ${waDataAttr} class="btn ${p.comingSoon ? 'btn-outline' : (isReq || isFeat ? 'btn-accent' : 'btn-primary')}" ${p.comingSoon ? 'aria-disabled="true" tabindex="-1"' : (isWa ? '' : 'target="_blank" rel="noopener noreferrer"')}>${btnText}</a>
                     </div>`;
                 }).join('');
                 syncProductsView();
+            }
+
+            const productsGridEl = document.getElementById('productsGrid');
+            if (productsGridEl) {
+                productsGridEl.addEventListener('click', (e) => {
+                    const anchor = e.target.closest('a[data-wa-msg]');
+                    if (!anchor) return;
+                    openContact('wa', e, anchor.getAttribute('data-wa-msg'));
+                });
             }
 
             const showAllProductsBtn = document.getElementById('showAllProductsBtn');
@@ -912,7 +921,7 @@
                         alert('Gagal menghubungkan ke AI Engine. Silakan coba lagi.');
                     } finally {
                         calcBtn.disabled = false;
-                        calcBtn.innerHTML = '⚡ Generate AI Estimate Now';
+                        calcBtn.innerHTML = '⚡ Buat Estimasi AI Sekarang';
                     }
                 });
             }

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexWave Tech | Custom Software, WMS & AI Automation</title>
     <meta name="description" content="NexWave Tech builds custom software, WMS/ERP systems, web and mobile apps, and practical AI automation for growing businesses in Indonesia.">
-    <meta name="keywords" content="custom web apps, enterprise WMS ERP, AI agents automation, Next.js React Flutter, warehouse management system, manufacturing execution system, WhatsApp AI chatbot, workflow automation, software development Indonesia, NexWave Tech">
+    <meta name="keywords" content="custom web apps, enterprise WMS ERP, AI agents automation, Next.js React Flutter, warehouse management system, manufacturing execution system, AI workflow automation, software development Indonesia, NexWave Tech">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="author" content="NexWave Tech">
     
@@ -156,8 +156,8 @@
         <div class="container">
             <div class="section-header">
                 <span class="badge" data-i18n="prod_badge">Portfolio</span>
-                <h2 data-i18n="prod_title">Proven <span class="text-accent">Live Solutions</span></h2>
-                <p data-i18n="prod_desc">Selected products and working demos that show how we solve operational, customer, and knowledge-work problems.</p>
+                <h2 data-i18n="prod_title">Selected <span class="text-accent">Solutions & Demos</span></h2>
+                <p data-i18n="prod_desc">Production-ready platforms and operational systems built for agency workflows, logistics, retail, and mobile teams.</p>
             </div>
             <div class="category-filter-bar" id="categoryFilterBar">
                 <button class="filter-tab active" data-category="all" data-i18n="filter_all">All Projects</button>
@@ -194,7 +194,7 @@
                 <div class="service-card">
                     <div class="s-icon-wrap"><i data-lucide="zap"></i></div>
                     <h4 data-i18n="serv_3_title">AI Agents & Automation</h4>
-                    <p data-i18n="serv_3_desc">Intelligent AI agents, automated workflow pipelines, and custom WhatsApp bots to boost team productivity 24/7.</p>
+                    <p data-i18n="serv_3_desc">Action-oriented AI agents, automated workflow pipelines, and operational AI integrations built directly around your business data.</p>
                 </div>
             </div>
         </div>
@@ -399,8 +399,8 @@
                 hero_proof_2: "Solutions matched to your workflow",
                 hero_proof_3: "AI used as a practical tool",
                 prod_badge: "Portfolio",
-                prod_title: 'Proven <span class="text-accent">Live Solutions</span>',
-                prod_desc: "Selected products and working demos that show how we solve operational, customer, and knowledge-work problems.",
+                prod_title: 'Selected <span class="text-accent">Solutions & Demos</span>',
+                prod_desc: "Production-ready platforms and operational systems built for agency workflows, logistics, retail, and mobile teams.",
                 prod_show_all: "View All Projects",
                 filter_all: "All Projects",
                 filter_ai: "🤖 AI & Automations",
@@ -414,7 +414,7 @@
                 serv_2_title: "Enterprise Systems (WMS/ERP)",
                 serv_2_desc: "Custom enterprise solutions using .NET Core and Golang for inventory control, stock ledger, and high-load business ops.",
                 serv_3_title: "AI Agents & Automation",
-                serv_3_desc: "Intelligent AI agents, automated workflow pipelines, and custom WhatsApp bots to boost team productivity 24/7.",
+                serv_3_desc: "Action-oriented AI agents, automated workflow pipelines, and operational AI integrations built directly around your business data.",
                 flow_badge: "Our Process",
                 flow_title: 'How We <span class="text-accent">Deliver</span>',
                 flow_desc: "A structured engineering process ensuring every line of code creates measurable business value.",
@@ -461,8 +461,8 @@
                 hero_proof_2: "Solusi mengikuti alur kerja bisnis",
                 hero_proof_3: "AI sebagai alat kerja praktis",
                 prod_badge: "Portfolio",
-                prod_title: 'Solusi dan <span class="text-accent">Demo yang Berjalan</span>',
-                prod_desc: "Pilihan produk dan demo aktif yang menunjukkan cara kami menyelesaikan masalah operasional, layanan pelanggan, dan knowledge work.",
+                prod_title: 'Produk dan <span class="text-accent">Solusi Siap Pakai</span>',
+                prod_desc: "Pilihan platform aktif dan sistem operasional siap demo untuk kebutuhan agensi, gudang, F&B, edukasi, dan mobile.",
                 prod_show_all: "Lihat Semua Project",
                 filter_all: "Semua Project",
                 filter_ai: "🤖 AI & Automations",
@@ -476,7 +476,7 @@
                 serv_2_title: "Enterprise Systems (WMS/ERP)",
                 serv_2_desc: "Pengembangan sistem kustom (ERP/WMS) menggunakan .NET Core dan Golang untuk efisiensi bisnis dan kelola stok skala besar.",
                 serv_3_title: "AI Agents & Automations",
-                serv_3_desc: "Asisten AI cerdas, otomatisasi workflow, dan chatbot WhatsApp kustom untuk meningkatkan produktivitas tim Anda 24/7.",
+                serv_3_desc: "AI agent praktis, otomatisasi alur kerja, dan integrasi AI langsung ke sistem operasional bisnis Anda.",
                 flow_badge: "Proses Kami",
                 flow_title: 'Cara Kami <span class="text-accent">Bekerja</span>',
                 flow_desc: "Proses kerja terukur untuk memastikan setiap baris kode memberikan dampak nyata bagi bisnis Anda.",
@@ -499,7 +499,7 @@
                 modal_title: "Halo, aku Nexy! 👋",
                 modal_desc: "Jelaskan ide proyekmu — aku akan langsung menganalisis arsitektur, merekomendasikan tech stack terbaik, dan estimasi waktunya!",
                 modal_desc_label: "Jelaskan Ide / Kebutuhan Proyek Anda:",
-                modal_submit_btn: "⚡ Generate AI Estimate Now",
+                modal_submit_btn: "⚡ Buat Estimasi AI Sekarang",
                 modal_res_badge: "✓ AI Architecture Analysis Complete",
                 res_time_label: "Estimasi Waktu",
                 res_stack_label: "Rekomendasi Tech Stack",
@@ -669,12 +669,16 @@
                     const link = p.link || '#';
                     const isWaAction = link.startsWith('action:wa');
                     const safeHref = isWaAction ? '#' : safeUrl(link);
-                    const waTextPrompt = link === 'action:wa_agent' 
-                        ? (currentLang === 'id' ? 'Halo, saya tertarik dan ingin berbicara mengenai WhatsApp AI Agent.' : 'Hello, I am interested in discussing your WhatsApp AI Agent solution.')
-                        : (currentLang === 'id' ? 'Halo, saya ingin diskusi mengenai custom project untuk masalah bisnis saya.' : 'Hello, I would like to discuss a custom project for my business requirements.');
-                    
-                    const clickAttr = isWaAction 
-                        ? `onclick="openContact('wa', event, '${waTextPrompt}')"` 
+                    const waTextPrompt = link === 'action:wa_product'
+                        ? (currentLang === 'id'
+                            ? `Halo NexWave Tech, saya tertarik dan ingin meminta demo untuk ${p.title}.`
+                            : `Hello NexWave Tech, I am interested in requesting a demo for ${p.title}.`)
+                        : (currentLang === 'id'
+                            ? 'Halo NexWave Tech, saya ingin diskusi mengenai custom project untuk kebutuhan bisnis saya.'
+                            : 'Hello NexWave Tech, I would like to discuss a custom project for my business requirements.');
+
+                    const waDataAttr = isWaAction
+                        ? `data-wa-msg="${escapeHtml(waTextPrompt)}"`
                         : '';
                     const features = (p.features || []).map(f => `<li>${escapeHtml(f)}</li>`).join('');
 
@@ -690,13 +694,22 @@
                                 ${features}
                             </ul>
                         </div>
-                        <a href="${safeHref}" ${clickAttr} class="btn ${p.comingSoon ? 'btn-outline' : (isRequest || isFeatured ? 'btn-accent' : 'btn-primary')}" ${p.comingSoon ? 'aria-disabled="true" tabindex="-1"' : (isWaAction ? '' : 'target="_blank" rel="noopener noreferrer"')}>
+                        <a href="${safeHref}" ${waDataAttr} class="btn ${p.comingSoon ? 'btn-outline' : (isRequest || isFeatured ? 'btn-accent' : 'btn-primary')}" ${p.comingSoon ? 'aria-disabled="true" tabindex="-1"' : (isWaAction ? '' : 'target="_blank" rel="noopener noreferrer"')}>
                             ${buttonText}
                         </a>
                     </div>
                     `;
                 }).join('');
                 syncProductsView();
+            }
+
+            const productsGridEl = document.getElementById('productsGrid');
+            if (productsGridEl) {
+                productsGridEl.addEventListener('click', (e) => {
+                    const anchor = e.target.closest('a[data-wa-msg]');
+                    if (!anchor) return;
+                    openContact('wa', e, anchor.getAttribute('data-wa-msg'));
+                });
             }
 
             window.renderProductsCurrent = function() {
@@ -826,7 +839,7 @@
                         alert(currentLang === 'id' ? 'Gagal menghubungkan ke AI Engine. Silakan coba lagi.' : 'Failed to connect to AI Engine. Please try again.');
                     } finally {
                         calcBtn.disabled = false;
-                        calcBtn.innerHTML = currentLang === 'id' ? '⚡ Generasi Estimasi AI Now' : '⚡ Generate AI Estimate Now';
+                        calcBtn.innerHTML = i18n[currentLang]?.modal_submit_btn || '⚡ Generate AI Estimate Now';
                     }
                 });
             }

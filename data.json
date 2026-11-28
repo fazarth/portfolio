@@ -3,7 +3,7 @@
         {
             "id": "nexwaveteam",
             "title": "NexWaveTeam AI Agency OS",
-            "badge": "Flagship",
+            "badge": "Live",
             "category": "ai",
             "featured": true,
             "description": "Next-gen 2026 AI agency operating system: CRM, delivery management, automated content studio, multi-agent AI pipelines, & client portal.",
@@ -16,66 +16,88 @@
             ],
             "icon": "ai",
             "link": "https://team.nexwave-tech.my.id",
-            "buttonText": "Open App Demo",
+            "buttonText": "Open Live App",
+            "buttonText_id": "Buka Aplikasi Live",
             "comingSoon": false
         },
         {
-            "id": "ai-agent",
-            "title": "WhatsApp AI Assistant",
-            "badge": "Live",
+            "id": "warehouse",
+            "title": "Enterprise WMS",
+            "badge": "Ready",
+            "category": "enterprise",
+            "featured": false,
+            "description": "Warehouse Management System: PO→GR→Put Away, FEFO pick→pack→ship, returns, cycle count, stock aging, mobile barcode scanning & ERP API.",
+            "description_id": "Warehouse Management System: PO→GR→Put Away, FEFO pick→pack→ship, retur, cycle count, aging stok, mobile barcode scan & ERP API.",
+            "features": [
+                "FEFO Allocation",
+                "Bin + Batch Stock Ledger",
+                "QR Scan Mobile PWA",
+                "REST API ERP Integration"
+            ],
+            "icon": "warehouse",
+            "link": "action:wa_product",
+            "buttonText": "Request Live Demo",
+            "buttonText_id": "Minta Demo Sistem",
+            "comingSoon": false
+        },
+        {
+            "id": "manufacture",
+            "title": "NexWave Manufacture Suite",
+            "badge": "Ready",
+            "category": "enterprise",
+            "featured": false,
+            "description": "Manufacturing Execution Suite: multi-tenant core (identity/JWT), WHS stock opname & FEFO allocation, PPIC planning, logistics, and operator PWA with offline queue.",
+            "description_id": "Manufacturing Execution Suite: core multi-tenant (identity/JWT), WHS stock opname & alokasi FEFO, planning PPIC, logistik, dan PWA operator dengan offline queue.",
+            "features": [
+                "Multi-Tenant Core (JWT)",
+                "WHS Stock Opname + FEFO",
+                "Operator PWA Offline Queue",
+                "PPIC & Logistics"
+            ],
+            "icon": "warehouse",
+            "link": "action:wa_product",
+            "buttonText": "Request Live Demo",
+            "buttonText_id": "Minta Demo Sistem",
+            "comingSoon": false
+        },
+        {
+            "id": "talkozy",
+            "title": "Talkozy AI Voice Coach",
+            "badge": "Ready",
             "category": "ai",
             "featured": false,
-            "description": "Intelligent LLM-powered chatbot assistant for business WhatsApp. Automate 24/7 customer support with personalized brand personas.",
-            "description_id": "Asisten chatbot cerdas berbasis LLM untuk WhatsApp bisnis. Mengotomatisasi respon pelanggan 24/7 dengan persona yang dipersonalisasi sesuai brand Anda.",
+            "description": "Interactive AI-powered voice English coach: JWT cookie auth, personalized learning flows, & Whisper/Kokoro audio model integration.",
+            "description_id": "Pelatih bahasa Inggris interaktif suara berbasis AI: JWT cookie auth, flow pembelajaran personal, & integrasi model audio Whisper/Kokoro.",
             "features": [
-                "LLM Integration",
-                "WhatsApp Business API",
-                "24/7 Auto Response",
-                "Custom AI Persona"
+                "Whisper STT Accent Support",
+                "Kokoro Natural Voice TTS",
+                "Real-Time Grammar Feedback",
+                "Interview & Presentation Modes"
             ],
             "icon": "ai",
-            "link": "action:wa_agent",
-            "buttonText": "Try AI Demo",
-            "buttonText_id": "Coba Demo AI",
+            "link": "action:wa_product",
+            "buttonText": "Request Demo",
+            "buttonText_id": "Minta Demo",
             "comingSoon": false
         },
         {
-            "id": "onetwotripid",
-            "title": "Dreamscape Tour & Trip",
-            "badge": "Live",
+            "id": "resto-pos",
+            "title": "Resto & Cafe POS",
+            "badge": "Ready",
             "category": "web",
             "featured": false,
-            "description": "Premium travel booking platform built on Next.js App Router. Seamless booking with high performance SEO & real-time inventory management.",
-            "description_id": "Platform reservasi perjalanan premium berbasis Next.js App Router. Booking seamless dengan performa tinggi dan manajemen inventaris tour realtime.",
+            "description": "Modern F&B cashier and kitchen workflow system with table layout, Kitchen Display System (KDS), split bill, Bluetooth thermal receipts, and dynamic QRIS.",
+            "description_id": "Aplikasi kasir F&B dengan manajemen meja, Kitchen Display System (KDS), split bill, cetak struk thermal Bluetooth, dan QRIS dinamis.",
             "features": [
-                "Next.js App Router",
-                "High Performance SEO",
-                "Real-time Inventory",
-                "Responsive Experience"
+                "Kitchen Display System (KDS)",
+                "QRIS & Split Bill",
+                "Thermal Bluetooth Print",
+                "Real-Time Sales & Stock"
             ],
-            "icon": "travel",
-            "link": "https://trip.nexwave-tech.my.id",
-            "buttonText": "Explore Project",
-            "comingSoon": false
-        },
-        {
-            "id": "hematin-app",
-            "title": "Hematin - Mobile App (Flutter)",
-            "badge": "Live",
-            "category": "web",
-            "featured": false,
-            "description": "Smart household management mobile app built with Flutter. Track kitchen inventory, expenses, and AI-driven recipes in one intuitive app.",
-            "description_id": "Aplikasi manajemen rumah tangga cerdas berbasis Flutter. Membantu pelacakan stok dapur, pengeluaran, dan resep berbasis AI dalam satu genggaman intuitif.",
-            "features": [
-                "Flutter Cross-Platform",
-                "AI Kitchen Assistant",
-                "Family Sync Tech",
-                "Expense Tracker"
-            ],
-            "icon": "finance",
-            "link": "https://hematin.nexwave-tech.my.id",
-            "buttonText": "View Mobile App",
-            "buttonText_id": "Lihat Aplikasi",
+            "icon": "pos",
+            "link": "action:wa_product",
+            "buttonText": "Request Live Demo",
+            "buttonText_id": "Minta Demo Sistem",
             "comingSoon": false
         },
         {
@@ -88,135 +110,55 @@
             "description_id": "Punya masalah bisnis unik yang butuh solusi teknologi khusus? Kami siap merancang dan membangun sistem kustom (PWA, Enterprise ERP, SEO, atau AI) yang dipersonalisasi.",
             "features": [
                 "Custom Architecture",
-                "Personalized Solutions",
+                "Workflow-Matched Build",
                 "Enterprise Integration",
-                "Direct Consultation"
+                "Direct Engineering Support"
             ],
             "icon": "next",
             "link": "action:wa_custom",
             "buttonText": "Consult Your Project",
-            "buttonText_id": "Konsultasi Masalah Anda",
+            "buttonText_id": "Konsultasi Project",
             "comingSoon": false
         },
         {
-            "id": "warehouse",
-            "title": "Enterprise WMS",
-            "badge": "Maintenance",
+            "id": "lms-cbt",
+            "title": "LMS Modular & CBT",
+            "badge": "Ready",
             "category": "enterprise",
             "featured": false,
-            "description": "Warehouse Management System: PO→GR→Put Away, FEFO pick→pack→ship, returns, cycle count, stock aging, mobile barcode scanning & ERP API.",
-            "description_id": "Warehouse Management System: PO→GR→Put Away, FEFO pick→pack→ship, retur, cycle count, aging stok, mobile barcode scan & ERP API.",
+            "description": "Modular learning platform with anti-cheat Computer-Based Testing (CBT), question randomization, QR attendance, and automated digital certificates.",
+            "description_id": "Platform LMS modular dengan ujian daring CBT anti-kecurangan, acak soal, presensi QR, dan sertifikat kelulusan digital otomatis.",
             "features": [
-                "FEFO Allocation",
-                "Bin + Batch Stock Ledger",
-                "QR Scan Mobile PWA",
-                "REST API ERP Integration"
+                "28 Switchable Modules",
+                "Anti-Cheat CBT Engine",
+                "Auto QR Certificates",
+                "Full White-Label"
             ],
-            "icon": "warehouse",
-            "link": "#",
-            "buttonText": "Demo Temporarily Offline",
-            "comingSoon": true,
-            "buttonText_id": "Demo Sedang Offline"
+            "icon": "lms",
+            "link": "action:wa_product",
+            "buttonText": "Request Live Demo",
+            "buttonText_id": "Minta Demo Sistem",
+            "comingSoon": false
         },
         {
-            "id": "manufacture",
-            "title": "NexWave Manufacture",
-            "badge": "Maintenance",
-            "category": "enterprise",
-            "featured": false,
-            "description": "Manufacturing Execution Suite: multi-tenant core (identity/JWT), WHS stock opname & FEFO allocation, PPIC planning, logistics, and operator PWA with offline queue.",
-            "description_id": "Manufacturing Execution Suite: core multi-tenant (identity/JWT), WHS stock opname & alokasi FEFO, planning PPIC, logistik, dan PWA operator dengan offline queue.",
-            "features": [
-                "Multi-Tenant Microservices",
-                "WHS Stock Opname + FEFO",
-                "Operator PWA Offline Queue",
-                "PPIC / Logistic"
-            ],
-            "icon": "warehouse",
-            "link": "#",
-            "buttonText": "Demo Temporarily Offline",
-            "comingSoon": true,
-            "buttonText_id": "Demo Sedang Offline"
-        },
-        {
-            "id": "tanyadoc",
-            "title": "Sciens AI",
-            "badge": "Maintenance",
-            "category": "ai",
-            "featured": false,
-            "description": "Document RAG chat platform: upload company docs, contextual QA, & model customization settings. Multi-sector workspace packs.",
-            "description_id": "Document RAG chat platform: upload dokumen perusahaan, tanya jawab kontekstual, & model settings. Multi-sector workspace path.",
-            "features": [
-                "Doc Upload Parsing",
-                "RAG Context Chat",
-                "OpenRouter AI Models",
-                "Workspace Knowledge Packs"
-            ],
-            "icon": "ai",
-            "link": "#",
-            "buttonText": "Demo Temporarily Offline",
-            "comingSoon": true,
-            "buttonText_id": "Demo Sedang Offline"
-        },
-        {
-            "id": "talkozy",
-            "title": "Talkozy Voice Coach",
-            "badge": "Maintenance",
-            "category": "ai",
-            "featured": false,
-            "description": "Interactive AI-powered voice English coach: JWT cookie auth, personalized learning flows, & Whisper/Kokoro audio model integration.",
-            "description_id": "Pelatih bahasa Inggris interaktif suara berbasis AI: JWT cookie auth, flow pembelajaran personal, & integrasi model audio Whisper/Kokoro.",
-            "features": [
-                "JWT Cookie Auth",
-                "Voice AI Coach",
-                "RBAC Role Access",
-                "OpenRouter Models"
-            ],
-            "icon": "ai",
-            "link": "#",
-            "buttonText": "Demo Temporarily Offline",
-            "comingSoon": true,
-            "buttonText_id": "Demo Sedang Offline"
-        },
-        {
-            "id": "nexora",
-            "title": "Nexora",
-            "badge": "Maintenance",
-            "category": "enterprise",
-            "featured": false,
-            "description": "Modern project management platform with Kanban, Gantt charts, sprint planning, and multi-workspace collaboration.",
-            "description_id": "Platform manajemen proyek modern dengan Kanban, Gantt chart, sprint planning, dan kolaborasi multi-workspace.",
-            "features": [
-                "Kanban & Gantt Views",
-                "Sprint & Backlog",
-                "Multi-Workspace",
-                "Real-time Dashboard"
-            ],
-            "icon": "project",
-            "link": "#",
-            "buttonText": "Demo Temporarily Offline",
-            "comingSoon": true,
-            "buttonText_id": "Demo Sedang Offline"
-        },
-        {
-            "id": "kiwarijournal",
-            "title": "Kiwari Journal & Forum",
-            "badge": "Maintenance",
+            "id": "hematin-app",
+            "title": "Hematin — Household App (Flutter)",
+            "badge": "Ready",
             "category": "web",
             "featured": false,
-            "description": "Online media publication and dynamic community forum. Engineered for high traffic with fast server-side rendering architecture.",
-            "description_id": "Sistem publikasi media online dan forum komunitas dinamis. Dirancang untuk traffic tinggi dengan arsitektur server-side yang menjamin kecepatan akses.",
+            "description": "Smart household management mobile app built with Flutter. Track kitchen inventory, expenses, and AI-driven recipes in one intuitive app.",
+            "description_id": "Aplikasi manajemen rumah tangga cerdas berbasis Flutter. Membantu pelacakan stok dapur, pengeluaran, dan resep berbasis AI dalam satu genggaman intuitif.",
             "features": [
-                "Multi-Author System",
-                "Community Forum",
-                "Server-Side Rendering",
-                "Dynamic Content"
+                "Flutter Cross-Platform",
+                "AI Kitchen Assistant",
+                "Family Sync",
+                "Expense Tracker"
             ],
-            "icon": "forum",
-            "link": "#",
-            "buttonText": "Demo Temporarily Offline",
-            "buttonText_id": "Demo Sedang Offline",
-            "comingSoon": true
+            "icon": "finance",
+            "link": "action:wa_product",
+            "buttonText": "Request Demo",
+            "buttonText_id": "Minta Demo",
+            "comingSoon": false
         }
     ]
 }
