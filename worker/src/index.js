@@ -18,7 +18,9 @@ const ALLOWED_ORIGINS = [
 const DEV_ORIGIN = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/;
 
 const NEXA_BASE_URL = 'https://api.nexa.ai.id/v1';
-const MODEL = 'deepseek-v4.1-flash';
+const MODEL = 'glm-5.3';
+const FALLBACK_MODELS = ['claude-haiku-5.5', 'deepseek-v4.1-flash'];
+const UPSTREAM_TIMEOUT_MS = 22_000;
 const MAX_PROMPT = 2000;
 const MAX_CHAT_MESSAGES = 16;
 const MAX_CHAT_MESSAGE_CHARS = 1600;
@@ -115,44 +117,56 @@ function parseCompletionBody(text) {
 
 async function callNexaAI(env, messages, maxTokens) {
   const baseUrl = (env.NEXA_BASE_URL || NEXA_BASE_URL).replace(/\/+$/, '');
-  const model = env.NEXA_MODEL || MODEL;
-  let upstream;
-  try {
-    upstream = await fetch(`${baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${env.NEXA_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        max_tokens: maxTokens,
-        temperature: 0.45,
-        stream: false,
-        messages,
-      }),
-    });
-  } catch {
-    return { ok: false, error: 'AI engine unreachable', status: 502 };
+  const primary = env.NEXA_MODEL || MODEL;
+  const candidates = [...new Set([primary, ...FALLBACK_MODELS].filter(Boolean))];
+  let sawReachable = false;
+
+  for (const model of candidates) {
+    let upstream;
+    try {
+      upstream = await fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.NEXA_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model,
+          max_tokens: maxTokens,
+          temperature: 0.45,
+          stream: false,
+          messages,
+        }),
+        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      });
+    } catch {
+      continue;
+    }
+
+    sawReachable = true;
+    if (!upstream.ok) {
+      // Never surface the upstream body: it can echo account details.
+      continue;
+    }
+
+    let data;
+    try {
+      data = parseCompletionBody(await upstream.text());
+    } catch {
+      continue;
+    }
+
+    const raw = data?.choices?.[0]?.message?.content;
+    if (typeof raw === 'string' && raw.trim()) {
+      return { ok: true, raw, model };
+    }
   }
 
-  if (!upstream.ok) {
-    // Never surface the upstream body: it can echo account details.
-    return { ok: false, error: 'AI engine error', status: 502 };
-  }
-
-  let data;
-  try {
-    data = parseCompletionBody(await upstream.text());
-  } catch {
-    return { ok: false, error: 'AI engine returned an unreadable response', status: 502 };
-  }
-
-  const raw = data?.choices?.[0]?.message?.content;
-  if (typeof raw !== 'string') {
-    return { ok: false, error: 'Empty AI response', status: 502 };
-  }
-  return { ok: true, raw };
+  return {
+    ok: false,
+    error: sawReachable ? 'AI engine error' : 'AI engine unreachable',
+    status: 502,
+  };
 }
 
 function legacySystemPrompt(lang) {
