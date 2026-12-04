@@ -90,7 +90,11 @@ function cleanText(value) {
 }
 
 function parseJson(raw) {
-  const cleaned = String(raw ?? '').replace(/```json/gi, '').replace(/```/g, '').trim();
+  const cleaned = String(raw ?? '')
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/```json/gi, '')
+    .replace(/```/g, '')
+    .trim();
   const start = cleaned.indexOf('{');
   const end = cleaned.lastIndexOf('}');
   if (start === -1 || end <= start) throw new Error('No JSON object found');
@@ -115,11 +119,12 @@ function parseCompletionBody(text) {
   }
 }
 
-async function callNexaAI(env, messages, maxTokens) {
+async function callNexaAI(env, messages, maxTokens, validateJson = false) {
   const baseUrl = (env.NEXA_BASE_URL || NEXA_BASE_URL).replace(/\/+$/, '');
   const primary = env.NEXA_MODEL || MODEL;
   const candidates = [...new Set([primary, ...FALLBACK_MODELS].filter(Boolean))];
   let sawReachable = false;
+  let lastMalformed = false;
 
   for (const model of candidates) {
     let upstream;
@@ -157,14 +162,30 @@ async function callNexaAI(env, messages, maxTokens) {
     }
 
     const raw = data?.choices?.[0]?.message?.content;
-    if (typeof raw === 'string' && raw.trim()) {
+    if (typeof raw !== 'string' || !raw.trim()) {
+      continue;
+    }
+
+    if (!validateJson) {
       return { ok: true, raw, model };
+    }
+
+    try {
+      const parsed = parseJson(raw);
+      return { ok: true, raw, parsed, model };
+    } catch {
+      lastMalformed = true;
+      continue;
     }
   }
 
   return {
     ok: false,
-    error: sawReachable ? 'AI engine error' : 'AI engine unreachable',
+    error: !sawReachable
+      ? 'AI engine unreachable'
+      : lastMalformed
+        ? 'AI returned malformed JSON'
+        : 'AI engine error',
     status: 502,
   };
 }
@@ -443,17 +464,13 @@ async function handleChat(body, env, origin, ip, request, ctx) {
   const result = await callNexaAI(
     env,
     [{ role: 'system', content: chatSystemPrompt(lang) }, ...messages],
-    CHAT_MAX_TOKENS
+    CHAT_MAX_TOKENS,
+    true
   );
 
   if (!result.ok) return json({ error: result.error }, result.status, origin);
 
-  let parsed;
-  try {
-    parsed = parseJson(result.raw);
-  } catch {
-    return json({ error: 'AI returned malformed JSON' }, 502, origin);
-  }
+  const parsed = result.parsed;
 
   const normalized = normalizeChat(parsed, lang);
   const turnCount = messages.filter(m => m.role === 'user').length;
@@ -502,17 +519,13 @@ async function handleLegacy(body, env, origin, ip, request, ctx) {
           'Selected category: Custom Application / Web System, Industry: Business & IT Services',
       },
     ],
-    300
+    300,
+    true
   );
 
   if (!result.ok) return json({ error: result.error }, result.status, origin);
 
-  let parsed;
-  try {
-    parsed = parseJson(result.raw);
-  } catch {
-    return json({ error: 'AI returned malformed JSON' }, 502, origin);
-  }
+  const parsed = result.parsed;
 
   logToNexa(env, ctx, {
     sessionId: cleanText(body.sessionId).slice(0, 120) || null,
