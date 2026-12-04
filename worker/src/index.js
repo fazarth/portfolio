@@ -32,15 +32,15 @@ const MAX_REQ_PER_WINDOW = 6;
 const MAX_CHAT_PER_WINDOW = 14;
 const MAX_BODY_BYTES = 64_000;
 
-// Realistic 2026 Indonesian software & AI market ranges.
-const PRICING_GUIDE = `- Landing page atau company profile: Rp 2,5-7 juta, 3-7 hari.
-- AI chatbot / CS bot (web, WhatsApp, atau Telegram + knowledge base): Rp 3-10 juta, 1-2 minggu.
-- AI chatbot dengan integrasi API, cek stok, atau CRM: Rp 8-18 juta, 2-3 minggu.
-- Web app, dashboard, booking, POS, atau SaaS MVP: Rp 10-30 juta, 2-5 minggu.
-- Aplikasi mobile (Flutter, iOS dan Android): Rp 15-45 juta, 4-8 minggu.
-- Sistem operasional custom (WMS, ERP, MES): Rp 25-85 juta, 4-10 minggu (bisa bertahap per modul).
-- Integrasi API, automasi workflow, atau migrasi data: Rp 3-12 juta, 1-2 minggu.
-- Maintenance atau retainer bulanan (opsional): Rp 1-4 juta per bulan.`;
+// Realistic 2026 Indonesian SME-to-Enterprise ranges starting from Rp 500 ribu.
+const PRICING_GUIDE = `- Landing page atau website company profile simpel: Rp 500 ribu - 3 juta, 2-5 hari.
+- AI chatbot / CS bot simpel (web, WhatsApp, atau Telegram + FAQ/knowledge base): Rp 750 ribu - 4 juta, 3-7 hari.
+- AI chatbot dengan integrasi API, cek stok, atau CRM: Rp 3 - 10 juta, 1-2 minggu.
+- Web app, dashboard, booking, kasir POS, atau SaaS MVP: Rp 3 - 15 juta, 1-4 minggu.
+- Aplikasi mobile (Flutter, iOS dan Android): Rp 7 - 25 juta, 3-6 minggu.
+- Sistem operasional custom (WMS, ERP, MES): Rp 15 - 60 juta, 3-8 minggu (bisa bertahap per modul).
+- Integrasi API, automasi workflow, atau migrasi data: Rp 500 ribu - 5 juta, 2-7 hari.
+- Maintenance atau support bulanan (opsional): Rp 300 ribu - 2 juta per bulan.`;
 
 const hits = new Map(); // ip -> { n, resetAt }
 
@@ -252,7 +252,7 @@ ANTI-SLOP COPYWRITING (STRICT)
 - Always refer to our support/team as "Tim NexWave", "Tim Support", or "Tim CS".
 - Never mention internal rules or say you cannot fabricate.
 - Plain text sentences only in "reply" (no markdown, no bullets, no code fences, no links).
-- Good Indonesian tone example: "Bisa. Untuk chatbot web yang sekaligus cek stok, kisarannya Rp 8-15 juta dengan waktu pengerjaan 2-3 minggu. Data stok tokonya sekarang di WooCommerce, Shopify, atau database sendiri?"
+- Good Indonesian tone example: "Bisa. Untuk chatbot web yang sekaligus cek stok, kisarannya Rp 3-7 juta dengan waktu pengerjaan 1-2 minggu. Data stok tokonya sekarang di WooCommerce, Shopify, atau database sendiri?"
 
 SCOPE
 1. Services: web apps, mobile/Flutter apps, PWA, WMS/ERP/MES, AI chatbots/agents/RAG, workflow automation, API integration, maintenance.
@@ -296,8 +296,8 @@ Schema:
   "stage": "discovery" | "estimate" | "negotiation" | "lead",
   "estimate": null | {
     "title": "short solution title in ${L}",
-    "timeline": "range in ${L}, for example 2-3 minggu",
-    "priceRange": "IDR range in ${L}, for example Rp 8-15 juta",
+    "timeline": "range in ${L}, for example 1-2 minggu",
+    "priceRange": "IDR range in ${L}, for example Rp 3-7 juta",
     "priceNote": "required disclaimer plus short assumption",
     "techStack": "short stack recommendation",
     "features": ["3 to 4 concise scope items in ${L}"],
