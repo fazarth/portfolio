@@ -311,51 +311,70 @@
                 <div class="quote-modal-title">
                     <span class="quote-icon">🤖</span>
                     <div>
-                        <h3 id="aiQuoteTitle" data-i18n="modal_title">Hey, I'm Nexy! 👋</h3>
-                        <p data-i18n="modal_desc">Describe your project idea — I'll instantly analyze the architecture, recommend the best tech stack, and break down the timeline!</p>
+                        <h3 id="aiQuoteTitle" data-i18n="modal_title">Nexy · AI Consultant &amp; CS</h3>
+                        <p data-i18n="modal_desc">Ask about services, portfolio, tech stack, or describe your project for an indicative estimate.</p>
                     </div>
                 </div>
                 <button id="closeAiQuoteBtn" class="quote-close-btn" type="button" aria-label="Close AI quote dialog">&times;</button>
             </div>
             
             <div class="quote-modal-body">
-                <form id="aiQuoteForm" class="quote-form">
-                    <div class="form-group">
-                        <label class="form-label" data-i18n="modal_desc_label" style="font-weight:600; font-size:15px; margin-bottom:8px; display:block;">Describe Your Project / Requirements:</label>
-                        <textarea id="quotePrompt" class="form-input" rows="4" placeholder="Example: I need a POS cashier app for my retail store with barcode scanning, receipt printing, stock management, and real-time sales dashboard..." style="resize:vertical; min-height:110px; padding:14px; font-size:14px; border-radius:12px;" required></textarea>
-                    </div>
+                <div id="nexyChatThread" class="nexy-chat-thread" aria-live="polite"></div>
+                <div id="nexyQuickReplies" class="nexy-quick-replies"></div>
 
-                    <button type="submit" class="btn btn-primary btn-block" id="calcSubmitBtn" data-i18n="modal_submit_btn">
-                        ⚡ Generate AI Estimate Now
-                    </button>
+                <form id="aiQuoteForm" class="quote-form">
+                    <div class="nexy-input-row">
+                        <textarea id="quotePrompt" class="form-input" rows="2" placeholder="Ask about chatbots, WMS/ERP, timeline, or describe your project..." required></textarea>
+                        <button type="submit" class="btn btn-primary nexy-send-btn" id="calcSubmitBtn" data-i18n="modal_submit_btn">Send</button>
+                    </div>
+                    <div class="nexy-toolbar">
+                        <button type="button" id="toggleLeadBoxBtn" class="nexy-link-btn" data-i18n="modal_leave_contact">Leave contact for follow-up</button>
+                        <button type="button" id="resetNexyChatBtn" class="nexy-link-btn" data-i18n="modal_reset_chat">New chat</button>
+                    </div>
                 </form>
 
                 <!-- AI Output Result Box -->
-                <div id="quoteResultBox" class="quote-result-box" style="display: none;">
-                    <div class="result-badge" data-i18n="modal_res_badge">✓ AI Architecture Analysis Complete</div>
+                <div id="quoteResultBox" class="quote-result-box nexy-estimate-card" style="display: none;">
+                    <div class="result-badge" data-i18n="modal_res_badge">✓ Project Estimate</div>
                     <h4 id="resTitle" class="res-title">Estimated Solution</h4>
+                    <p id="resPriceNote" class="res-note"></p>
                     
                     <div class="res-grid">
+                        <div class="res-item">
+                            <span class="res-label" data-i18n="res_price_label">Indicative Budget</span>
+                            <span id="resPrice" class="res-val">Rp 20 - 65 juta</span>
+                        </div>
                         <div class="res-item">
                             <span class="res-label" data-i18n="res_time_label">Estimated Timeline</span>
                             <span id="resTime" class="res-val">2 - 3 Weeks</span>
                         </div>
-                        <div class="res-item">
-                            <span class="res-label" data-i18n="res_stack_label">Recommended Tech Stack</span>
-                            <span id="resStack" class="res-val">Next.js 15, PWA, Tailwind CSS, PostgreSQL</span>
-                        </div>
+                    </div>
+
+                    <div class="res-item" style="margin-bottom: 14px;">
+                        <span class="res-label" data-i18n="res_stack_label">Recommended Tech Stack</span>
+                        <span id="resStack" class="res-val">Next.js, PostgreSQL, Tailwind CSS</span>
                     </div>
 
                     <div class="res-features-wrap">
-                        <span class="res-label" data-i18n="res_feat_label">Key Architectural Features:</span>
+                        <span class="res-label" data-i18n="res_feat_label">Key Scope &amp; Features:</span>
                         <ul id="resFeatures" class="res-features"></ul>
                     </div>
+                </div>
 
-                    <div class="res-action">
-                        <button id="sendWaQuoteBtn" class="btn btn-accent btn-block" data-i18n="res_wa_btn">
-                            💬 Send AI Architecture Proposal to WhatsApp
-                        </button>
+                <!-- Lead Capture Box -->
+                <div id="nexyLeadBox" class="nexy-lead-box" style="display: none;">
+                    <h5 data-i18n="lead_title">Send Summary to NexWave Team</h5>
+                    <p data-i18n="lead_desc">Leave your WhatsApp or email so our engineers can follow up with a detailed proposal.</p>
+                    <div class="nexy-lead-grid">
+                        <input id="leadNameInput" type="text" class="form-input" placeholder="Your name">
+                        <input id="leadWaInput" type="text" class="form-input" placeholder="WhatsApp number (e.g. 0812...)">
                     </div>
+                    <input id="leadEmailInput" type="email" class="form-input" placeholder="Email (optional)" style="margin-bottom: 10px;">
+                    <div class="nexy-lead-actions">
+                        <button type="button" id="submitLeadBtn" class="btn btn-primary" data-i18n="lead_submit_btn">📩 Send to Team</button>
+                        <button type="button" id="sendWaQuoteBtn" class="btn btn-accent btn-wa-send" data-i18n="res_wa_btn">💬 Continue on WhatsApp</button>
+                    </div>
+                    <div id="nexyLeadStatus" class="nexy-lead-status" style="display: none;"></div>
                 </div>
             </div>
         </div>
@@ -434,16 +453,21 @@
                 contact_title: 'Ready to Launch Your <span class="text-accent">Project?</span>',
                 contact_desc: "Turn your technical requirements into high-performing reality. Contact us via WhatsApp for instant technical consultation.",
                 contact_btn: "Chat on WhatsApp →",
-                modal_title: "Hey, I'm Nexy! 👋",
-                modal_desc: "Describe your project idea — I'll instantly analyze the architecture, recommend the best tech stack, and break down the timeline!",
-                modal_desc_label: "Describe Your Project / Requirements:",
-                modal_submit_btn: "⚡ Generate AI Estimate Now",
-                modal_res_badge: "✓ AI Architecture Analysis Complete",
+                modal_title: "Nexy · AI Consultant & CS",
+                modal_desc: "Ask about services, portfolio, tech stack, or describe your project for an indicative estimate.",
+                modal_submit_btn: "Send",
+                modal_leave_contact: "Leave contact for follow-up",
+                modal_reset_chat: "New chat",
+                modal_res_badge: "✓ Project Estimate",
+                res_price_label: "Indicative Budget",
                 res_time_label: "Estimated Timeline",
                 res_stack_label: "Recommended Tech Stack",
-                res_feat_label: "Key Architectural Features:",
-                res_wa_btn: "💬 Send AI Architecture Proposal to WhatsApp",
-                prompt_placeholder: "Example: I need a POS cashier app for my retail store with barcode scanning, receipt printing, stock management, and real-time sales dashboard..."
+                res_feat_label: "Key Scope & Features:",
+                lead_title: "Send Summary to NexWave Team",
+                lead_desc: "Leave your WhatsApp or email so our engineers can follow up with a detailed proposal.",
+                lead_submit_btn: "📩 Send to Team",
+                res_wa_btn: "💬 Continue on WhatsApp",
+                prompt_placeholder: "Ask about chatbots, WMS/ERP, timeline, or describe your project..."
             },
             id: {
                 nav_home: "Beranda",
@@ -496,16 +520,21 @@
                 contact_title: 'Siap Memulai <span class="text-accent">Project?</span>',
                 contact_desc: "Wujudkan sistem impian Anda dengan dukungan teknis profesional. Hubungi kami melalui WhatsApp untuk konsultasi cepat.",
                 contact_btn: "Chat WhatsApp →",
-                modal_title: "Halo, aku Nexy! 👋",
-                modal_desc: "Jelaskan ide proyekmu — aku akan langsung menganalisis arsitektur, merekomendasikan tech stack terbaik, dan estimasi waktunya!",
-                modal_desc_label: "Jelaskan Ide / Kebutuhan Proyek Anda:",
-                modal_submit_btn: "⚡ Buat Estimasi AI Sekarang",
-                modal_res_badge: "✓ AI Architecture Analysis Complete",
+                modal_title: "Nexy · CS & Konsultan Proyek AI",
+                modal_desc: "Tanya layanan, portofolio, harga, atau ceritakan kebutuhan aplikasimu untuk estimasi awal.",
+                modal_submit_btn: "Kirim",
+                modal_leave_contact: "Tinggalkan kontak untuk follow-up",
+                modal_reset_chat: "Mulai chat baru",
+                modal_res_badge: "✓ Estimasi Proyek",
+                res_price_label: "Estimasi Biaya",
                 res_time_label: "Estimasi Waktu",
                 res_stack_label: "Rekomendasi Tech Stack",
-                res_feat_label: "Fitur Arsitektur Utama:",
-                res_wa_btn: "💬 Kirim Proposal Arsitektur AI ke WhatsApp",
-                prompt_placeholder: "Contoh: Saya butuh aplikasi kasir POS untuk toko retail dengan barcode scan, cetak struk, manajemen stok, dan dashboard penjualan real-time..."
+                res_feat_label: "Cakupan & Fitur Utama:",
+                lead_title: "Kirim Ringkasan ke Tim NexWave",
+                lead_desc: "Tinggalkan nomor WhatsApp atau email agar tim engineer kami bisa follow-up detail penawaran.",
+                lead_submit_btn: "📩 Kirim ke Tim",
+                res_wa_btn: "💬 Lanjut ke WhatsApp",
+                prompt_placeholder: "Tanya soal chatbot, WMS/ERP, estimasi biaya, atau ceritakan kebutuhanmu..."
             }
         };
 
@@ -752,14 +781,182 @@
             // Apply initial language setting (Default EN)
             setLanguage(currentLang);
 
-            // ========== AI INSTANT QUOTE CALCULATOR MODAL LOGIC ==========
+            // ========== NEXY CS AGENT + AI ESTIMATOR MODAL LOGIC ==========
             const modal = document.getElementById('aiQuoteModal');
             const openBtn = document.getElementById('openAiQuoteBtn');
             const closeBtn = document.getElementById('closeAiQuoteBtn');
             const quoteForm = document.getElementById('aiQuoteForm');
+            const promptInput = document.getElementById('quotePrompt');
+            const chatThread = document.getElementById('nexyChatThread');
+            const quickRepliesBox = document.getElementById('nexyQuickReplies');
             const resultBox = document.getElementById('quoteResultBox');
+            const leadBox = document.getElementById('nexyLeadBox');
+            const toggleLeadBtn = document.getElementById('toggleLeadBoxBtn');
+            const resetChatBtn = document.getElementById('resetNexyChatBtn');
+            const submitLeadBtn = document.getElementById('submitLeadBtn');
+            const leadStatus = document.getElementById('nexyLeadStatus');
             const calcBtn = document.getElementById('calcSubmitBtn');
-            let lastGeneratedWaText = "";
+            const sendWaQuoteBtn = document.getElementById('sendWaQuoteBtn');
+
+            const API_BASE = QUOTE_API.replace(/\/+$/, '');
+            let chatMessages = [];
+            let latestEstimate = null;
+            let isSending = false;
+            let lastGeneratedWaText = '';
+
+            const getSessionId = () => {
+                try {
+                    let sid = sessionStorage.getItem('nexwave_nexy_session');
+                    if (!sid) {
+                        sid = 'nw_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+                        sessionStorage.setItem('nexwave_nexy_session', sid);
+                    }
+                    return sid;
+                } catch {
+                    return 'nw_' + Date.now().toString(36);
+                }
+            };
+
+            const starterReplies = () => currentLang === 'id'
+                ? ['Bikin AI Chatbot', 'Butuh WMS / ERP', 'Tanya harga & proses']
+                : ['Build an AI Chatbot', 'Need WMS / ERP', 'Ask pricing & timeline'];
+
+            const welcomeText = () => currentLang === 'id'
+                ? 'Halo! Saya Nexy dari NexWave Tech. Mau tanya layanan kami (web, mobile, WMS/ERP, AI chatbot) atau langsung hitung estimasi proyek?'
+                : 'Hi! I am Nexy from NexWave Tech. Want to ask about our services (web, mobile, WMS/ERP, AI chatbot) or get an initial project estimate?';
+
+            const renderThread = (typing) => {
+                if (!chatThread) return;
+                chatThread.innerHTML = '';
+                for (const m of chatMessages) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'nexy-msg ' + (m.role === 'user' ? 'nexy-msg-user' : 'nexy-msg-bot');
+                    bubble.textContent = m.content;
+                    chatThread.appendChild(bubble);
+                }
+                if (typing) {
+                    const t = document.createElement('div');
+                    t.className = 'nexy-msg nexy-msg-bot nexy-msg-typing';
+                    t.textContent = currentLang === 'id' ? 'Nexy sedang mengetik...' : 'Nexy is typing...';
+                    chatThread.appendChild(t);
+                }
+                chatThread.scrollTop = chatThread.scrollHeight;
+            };
+
+            const renderQuickReplies = (items) => {
+                if (!quickRepliesBox) return;
+                quickRepliesBox.innerHTML = '';
+                const list = Array.isArray(items) && items.length ? items : [];
+                for (const label of list) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'nexy-chip';
+                    btn.textContent = label;
+                    btn.addEventListener('click', () => sendChatMessage(label));
+                    quickRepliesBox.appendChild(btn);
+                }
+            };
+
+            const renderEstimate = (est) => {
+                if (!resultBox) return;
+                if (!est) {
+                    resultBox.style.display = 'none';
+                    return;
+                }
+                document.getElementById('resTitle').textContent = est.title || '';
+                document.getElementById('resPriceNote').textContent = est.priceNote || '';
+                document.getElementById('resPrice').textContent = est.priceRange || '-';
+                document.getElementById('resTime').textContent = est.timeline || '-';
+                document.getElementById('resStack').textContent = est.techStack || '-';
+                const featList = document.getElementById('resFeatures');
+                featList.innerHTML = '';
+                for (const f of (est.features || [])) {
+                    const li = document.createElement('li');
+                    li.textContent = '✓ ' + f;
+                    featList.appendChild(li);
+                }
+                resultBox.style.display = 'block';
+            };
+
+            const buildWaSummary = () => {
+                const userTurns = chatMessages.filter(m => m.role === 'user').map(m => m.content).join(' | ');
+                if (latestEstimate) {
+                    return currentLang === 'id'
+                        ? `Halo NexWave Tech! Saya baru konsultasi dengan Nexy di website:\n\n💬 Kebutuhan: ${userTurns || '-'}\n📌 Solusi: ${latestEstimate.title}\n💰 Estimasi: ${latestEstimate.priceRange}\n⏱️ Timeline: ${latestEstimate.timeline}\n💻 Stack: ${latestEstimate.techStack}`
+                        : `Hello NexWave Tech! I just consulted with Nexy on your website:\n\n💬 Brief: ${userTurns || '-'}\n📌 Solution: ${latestEstimate.title}\n💰 Estimate: ${latestEstimate.priceRange}\n⏱️ Timeline: ${latestEstimate.timeline}\n💻 Stack: ${latestEstimate.techStack}`;
+                }
+                return currentLang === 'id'
+                    ? `Halo NexWave Tech! Saya baru chat dengan Nexy di website:\n\n💬 Pertanyaan/Kebutuhan: ${userTurns || '-'}`
+                    : `Hello NexWave Tech! I just chatted with Nexy on your website:\n\n💬 Question/Need: ${userTurns || '-'}`;
+            };
+
+            const resetConversation = () => {
+                chatMessages = [{ role: 'assistant', content: welcomeText() }];
+                latestEstimate = null;
+                lastGeneratedWaText = buildWaSummary();
+                renderThread(false);
+                renderQuickReplies(starterReplies());
+                renderEstimate(null);
+                if (leadBox) leadBox.style.display = 'none';
+                if (leadStatus) leadStatus.style.display = 'none';
+            };
+
+            const sendChatMessage = async (textOverride) => {
+                const text = (typeof textOverride === 'string' ? textOverride : promptInput?.value || '').trim();
+                if (!text || isSending) return;
+                if (!textOverride && promptInput) promptInput.value = '';
+
+                chatMessages.push({ role: 'user', content: text });
+                isSending = true;
+                if (calcBtn) calcBtn.disabled = true;
+                renderThread(true);
+                renderQuickReplies([]);
+
+                try {
+                    const historyPayload = chatMessages.slice(1).map(m => ({ role: m.role, content: m.content }));
+                    const response = await fetch(`${API_BASE}/chat`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: getSessionId(),
+                            page: window.location.href,
+                            lang: currentLang,
+                            messages: historyPayload
+                        })
+                    });
+                    const result = await response.json();
+                    if (!response.ok) {
+                        throw new Error(result.error || (currentLang === 'id' ? 'Gagal menghubungi AI Engine.' : 'Failed to reach AI Engine.'));
+                    }
+
+                    const reply = result.reply || (currentLang === 'id' ? 'Maaf, bisa ulangi pertanyaannya?' : 'Sorry, could you rephrase that?');
+                    chatMessages.push({ role: 'assistant', content: reply });
+                    if (result.estimate) {
+                        latestEstimate = result.estimate;
+                        renderEstimate(latestEstimate);
+                    }
+                    if (result.leadReady || latestEstimate) {
+                        if (leadBox) leadBox.style.display = 'block';
+                    }
+                    lastGeneratedWaText = buildWaSummary();
+                    renderThread(false);
+                    renderQuickReplies(result.quickReplies);
+                } catch (err) {
+                    chatMessages.push({
+                        role: 'assistant',
+                        content: currentLang === 'id'
+                            ? 'Maaf, koneksi ke asisten sedang terganggu. Anda bisa tinggalkan kontak di bawah atau langsung chat WhatsApp tim kami.'
+                            : 'Sorry, the assistant connection is temporarily unavailable. You can leave your contact below or chat our team on WhatsApp.'
+                    });
+                    if (leadBox) leadBox.style.display = 'block';
+                    renderThread(false);
+                    renderQuickReplies(starterReplies());
+                } finally {
+                    isSending = false;
+                    if (calcBtn) calcBtn.disabled = false;
+                    promptInput?.focus();
+                }
+            };
 
             const closeQuoteModal = () => {
                 if (!modal) return;
@@ -769,9 +966,10 @@
             };
             if (openBtn && modal) {
                 openBtn.addEventListener('click', () => {
+                    if (!chatMessages.length) resetConversation();
                     modal.classList.add('active');
                     modal.setAttribute('aria-hidden', 'false');
-                    document.getElementById('quotePrompt')?.focus();
+                    promptInput?.focus();
                 });
             }
             if (closeBtn && modal) closeBtn.addEventListener('click', closeQuoteModal);
@@ -781,73 +979,80 @@
             }
 
             if (quoteForm) {
-                quoteForm.addEventListener('submit', async function(e) {
+                quoteForm.addEventListener('submit', (e) => {
                     e.preventDefault();
-                    const prompt = document.getElementById('quotePrompt').value.trim();
-                    const category = 'Custom Application / Web System';
-                    const industry = 'Business & IT Services';
-
-                    calcBtn.disabled = true;
-                    calcBtn.innerHTML = currentLang === 'id' ? '🤖 AI Sedang Menganalisis Kebutuhan...' : '🤖 AI Analyzing Architecture...';
-
-                    try {
-                        const response = await fetch(QUOTE_API, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ prompt: prompt, lang: currentLang })
-                        });
-
-                        const result = await response.json();
-
-                        if (!response.ok) {
-                            alert(result.error || (currentLang === 'id' ? 'Gagal menghubungi AI Engine.' : 'Failed to reach AI Engine.'));
-                            return;
-                        }
-
-                        if (!result.isValid) {
-                            alert(result.rejectReason || 'Permintaan di luar topik estimasi proyek.');
-                            return;
-                        }
-
-                        document.getElementById('resTitle').textContent = `Estimasi Solusi: ${result.title}`;
-                        document.getElementById('resTime').textContent = result.timeline;
-                        document.getElementById('resStack').textContent = result.techStack;
-                        document.getElementById('resFeatures').innerHTML = result.features.map(f => `<li>✓ ${f}</li>`).join('');
-
-                        resultBox.style.display = 'block';
-
-                        lastGeneratedWaText = currentLang === 'id' 
-                            ? `Halo NexWave Tech! Saya baru mencoba AI Quote Calculator di website:
-
-📌 Kategori: ${category}
-📌 Industri: ${industry}
-💬 Deskripsi: ${prompt || '-'}
-
-⏱️ Estimasi Waktu: ${result.timeline}
-💻 Recommended Stack: ${result.techStack}`
-                            : `Hello NexWave Tech! I just calculated a project estimate on your website:
-
-📌 Category: ${category}
-📌 Industry: ${industry}
-💬 Description: ${prompt || '-'}
-
-⏱️ Estimated Time: ${result.timeline}
-💻 Recommended Stack: ${result.techStack}`;
-
-                    } catch (err) {
-                        console.error('AI Calculator Error:', err);
-                        alert(currentLang === 'id' ? 'Gagal menghubungkan ke AI Engine. Silakan coba lagi.' : 'Failed to connect to AI Engine. Please try again.');
-                    } finally {
-                        calcBtn.disabled = false;
-                        calcBtn.innerHTML = i18n[currentLang]?.modal_submit_btn || '⚡ Generate AI Estimate Now';
+                    sendChatMessage();
+                });
+            }
+            if (promptInput) {
+                promptInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        sendChatMessage();
                     }
                 });
             }
-
-            const sendWaQuoteBtn = document.getElementById('sendWaQuoteBtn');
+            if (toggleLeadBtn && leadBox) {
+                toggleLeadBtn.addEventListener('click', () => {
+                    leadBox.style.display = leadBox.style.display === 'none' ? 'block' : 'none';
+                });
+            }
+            if (resetChatBtn) {
+                resetChatBtn.addEventListener('click', resetConversation);
+            }
+            if (submitLeadBtn) {
+                submitLeadBtn.addEventListener('click', async () => {
+                    const name = document.getElementById('leadNameInput')?.value.trim() || '';
+                    const whatsapp = document.getElementById('leadWaInput')?.value.trim() || '';
+                    const email = document.getElementById('leadEmailInput')?.value.trim() || '';
+                    if (!whatsapp && !email) {
+                        if (leadStatus) {
+                            leadStatus.textContent = currentLang === 'id'
+                                ? 'Mohon isi nomor WhatsApp atau email.'
+                                : 'Please enter a WhatsApp number or email.';
+                            leadStatus.className = 'nexy-lead-status is-error';
+                            leadStatus.style.display = 'block';
+                        }
+                        return;
+                    }
+                    submitLeadBtn.disabled = true;
+                    try {
+                        const res = await fetch(`${API_BASE}/lead`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                sessionId: getSessionId(),
+                                page: window.location.href,
+                                lang: currentLang,
+                                name,
+                                whatsapp,
+                                email,
+                                estimate: latestEstimate,
+                                messages: chatMessages.slice(1)
+                            })
+                        });
+                        const data = await res.json();
+                        if (leadStatus) {
+                            leadStatus.textContent = data.message || data.error || 'Done';
+                            leadStatus.className = res.ok ? 'nexy-lead-status' : 'nexy-lead-status is-error';
+                            leadStatus.style.display = 'block';
+                        }
+                    } catch {
+                        if (leadStatus) {
+                            leadStatus.textContent = currentLang === 'id'
+                                ? 'Gagal mengirim kontak. Silakan lanjut lewat tombol WhatsApp.'
+                                : 'Failed to send contact. Please use the WhatsApp button.';
+                            leadStatus.className = 'nexy-lead-status is-error';
+                            leadStatus.style.display = 'block';
+                        }
+                    } finally {
+                        submitLeadBtn.disabled = false;
+                    }
+                });
+            }
             if (sendWaQuoteBtn) {
                 sendWaQuoteBtn.addEventListener('click', function(e) {
-                    openContact('wa', e, lastGeneratedWaText);
+                    openContact('wa', e, lastGeneratedWaText || buildWaSummary());
                 });
             }
         });

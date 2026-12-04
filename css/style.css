@@ -518,3 +518,84 @@ h1, h2, h3 { color: var(--secondary); font-weight: 800; letter-spacing: -0.03em;
     .result-grid { grid-template-columns: 1fr; }
     .quote-modal { padding: 24px 20px; }
 }
+
+/* ========== Nexy CS Agent + Estimator Chat UI ========== */
+.nexy-chat-thread {
+    display: flex; flex-direction: column; gap: 10px;
+    max-height: 270px; overflow-y: auto; padding: 14px;
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px;
+    margin-bottom: 12px;
+}
+.nexy-msg {
+    max-width: 88%; padding: 10px 14px; border-radius: 14px;
+    font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+}
+.nexy-msg-bot {
+    align-self: flex-start; background: #ffffff; color: #0F172A;
+    border: 1px solid #E2E8F0; border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.nexy-msg-user {
+    align-self: flex-end; background: var(--primary); color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+.nexy-msg-typing { color: var(--text-muted); font-style: italic; }
+.nexy-quick-replies {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+}
+.nexy-chip {
+    background: #ffffff; color: #0F172A; border: 1px solid #CBD5E1;
+    border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+}
+.nexy-chip:hover {
+    border-color: var(--primary); color: var(--primary); background: #EFF6FF;
+}
+.nexy-input-row {
+    display: flex; gap: 10px; align-items: stretch;
+}
+.nexy-input-row .form-input {
+    flex: 1; min-height: 46px; max-height: 110px; resize: none; padding: 11px 14px;
+}
+.nexy-send-btn {
+    padding: 0 18px; min-height: 46px; border-radius: 12px;
+    font-weight: 700; font-size: 0.88rem; white-space: nowrap;
+}
+.nexy-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-top: 8px; flex-wrap: wrap;
+}
+.nexy-link-btn {
+    background: none; border: none; padding: 4px 2px; font-family: inherit;
+    font-size: 0.78rem; font-weight: 600; color: var(--primary); cursor: pointer;
+}
+.nexy-link-btn:hover { text-decoration: underline; }
+.nexy-estimate-card .res-note {
+    font-size: 0.78rem; color: #0369A1; margin: -6px 0 14px; font-weight: 500;
+}
+.nexy-lead-box {
+    margin-top: 14px; padding: 16px; background: #ffffff;
+    border: 1px solid #BAE6FD; border-radius: 16px; animation: fadeIn 0.3s ease;
+}
+.nexy-lead-box h5 {
+    font-size: 0.92rem; font-weight: 800; color: #0C4A6E; margin-bottom: 4px;
+}
+.nexy-lead-box p {
+    font-size: 0.78rem; color: #475569; margin-bottom: 12px;
+}
+.nexy-lead-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px;
+}
+.nexy-lead-actions {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;
+}
+.nexy-lead-actions .btn { flex: 1; min-width: 160px; }
+.nexy-lead-status {
+    margin-top: 8px; font-size: 0.8rem; font-weight: 600; color: #15803D;
+}
+.nexy-lead-status.is-error { color: #DC2626; }
+@media (max-width: 640px) {
+    .nexy-lead-grid { grid-template-columns: 1fr; }
+    .nexy-input-row { flex-direction: column; }
+    .nexy-send-btn { width: 100%; }
+}
