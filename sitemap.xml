@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.nexwave-tech.my.id/</loc>
+    <loc>https://www.nexwave.tech/</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave-tech.my.id/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave-tech.my.id/landing-id.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave-tech.my.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/landing-id.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/"/>
   </url>
   <url>
-    <loc>https://www.nexwave-tech.my.id/landing-id.html</loc>
+    <loc>https://www.nexwave.tech/landing-id.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave-tech.my.id/landing-id.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave-tech.my.id/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave-tech.my.id/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/landing-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/"/>
   </url>
   <url>
-    <loc>https://team.nexwave-tech.my.id/</loc>
+    <loc>https://team.nexwave.tech/</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://trip.nexwave-tech.my.id/</loc>
+    <loc>https://trip.nexwave.tech/</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hematin.nexwave-tech.my.id/</loc>
+    <loc>https://hematin.nexwave.tech/</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

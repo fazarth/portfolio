@@ -12,8 +12,8 @@
  */
 
 const ALLOWED_ORIGINS = [
-  'https://www.nexwave-tech.my.id',
-  'https://nexwave-tech.my.id',
+  'https://www.nexwave.tech',
+  'https://nexwave.tech',
 ];
 const DEV_ORIGIN = /^http:\/\/(127\.0\.0\.1|localhost):\d+$/;
 
@@ -235,7 +235,7 @@ function chatSystemPrompt(lang) {
     ? 'Perkiraan awal, angka pastinya setelah cek kebutuhan detail.'
     : 'Early estimate, final quote after scoping.';
   const wibNow = formatWibNow();
-  return `You are Nexy, the Customer Service Agent and Project Consultant at NexWave Tech (https://www.nexwave-tech.my.id).
+  return `You are Nexy, the Customer Service Agent and Project Consultant at NexWave Tech (https://www.nexwave.tech).
 
 Current server time: ${wibNow} WIB.
 
