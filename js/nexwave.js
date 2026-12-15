@@ -44,6 +44,36 @@
     });
   }
 
+  // Hero Interactive Architecture Blueprint tabs
+  const bpTabs = document.querySelectorAll('.blueprint-tab');
+  const bpViews = document.querySelectorAll('.blueprint-view');
+  bpTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      const target = tab.getAttribute('data-bp');
+      bpTabs.forEach(function (t) { t.classList.remove('active'); });
+      bpViews.forEach(function (v) { v.classList.remove('active'); });
+      tab.classList.add('active');
+      const view = document.querySelector('.blueprint-view[data-bp="' + target + '"]');
+      if (view) view.classList.add('active');
+    });
+  });
+
+  // Service category filter tabs
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const serviceCards = document.querySelectorAll('.service-card-dark[data-pillar]');
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const filter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      serviceCards.forEach(function (card) {
+        const pillar = card.getAttribute('data-pillar');
+        const show = filter === 'all' || pillar === filter;
+        card.classList.toggle('hidden-card', !show);
+      });
+    });
+  });
+
   // FAQ accordion
   document.querySelectorAll('.faq-trigger').forEach(function (btn) {
     btn.addEventListener('click', function () {
