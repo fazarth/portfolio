@@ -1,117 +1,179 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>NexWave Tech — Demo Server Status & System Maintenance</title>
-  <meta name="description" content="Status server demo sistem manufaktur (WHS, PPIC, Logistik) dan NexWaveTeam AI OS.">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheduled Maintenance | NexWave Tech</title>
+    <meta name="description" content="The NexWave Tech website is undergoing scheduled maintenance. Reach our team by WhatsApp or email for project inquiries while we apply updates.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="NexWave Tech">
+    <meta name="theme-color" content="#0056D2">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Scheduled Maintenance | NexWave Tech">
+    <meta property="og:description" content="The NexWave Tech website is undergoing scheduled maintenance. Reach our team by WhatsApp or email for project inquiries while we apply updates.">
+    <meta property="og:site_name" content="NexWave Tech">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://www.nexwave.tech/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NexWave Tech — software house, SaaS and AI automation">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Scheduled Maintenance | NexWave Tech">
+    <meta name="twitter:description" content="The NexWave Tech website is undergoing scheduled maintenance. Reach our team by WhatsApp or email for project inquiries while we apply updates.">
+    <meta name="twitter:image" content="https://www.nexwave.tech/assets/og-image.jpg">
+    <link rel="icon" href="/assets/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/logo-small.png">
+    <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/site.js" defer></script>
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between p-6 md:p-12 relative overflow-hidden selection:bg-emerald-500 selection:text-white">
-  
-  <!-- Background Ambient Glows -->
-  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none"></div>
-  <div class="absolute bottom-10 right-10 w-[400px] h-[400px] bg-teal-500/10 rounded-full blur-[120px] pointer-events-none"></div>
-
-  <!-- Top Header Branding -->
-  <header class="max-w-5xl mx-auto w-full flex items-center justify-between z-10">
-    <div class="flex items-center gap-3">
-      <div class="h-10 w-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5 shadow-lg shadow-emerald-500/20">
-        <div class="h-full w-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-          <svg class="h-5 w-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 0H7m4 0h4"></path>
-          </svg>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="/" class="brand" aria-label="NexWaveTech home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8l4.5 4L12 6l4.5 6L21 8v8"/></svg></span><span>NexWave<span class="text-accent">Tech</span></span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a class="nav-link" href="/#products">Products</a></li><li><a class="nav-link" href="/#services">Services</a></li><li><a class="nav-link" href="/#process">Process</a></li><li><a class="nav-link" href="/#pricing">Pricing</a></li><li><a class="nav-link" href="/#about">About</a></li><li><a class="nav-link" href="/#faq">FAQ</a></li><li class="nav-drawer-cta"><a class="btn btn-primary" href="/#contact">Free Consultation</a></li>
+            </ul>
+            <div class="nav-actions">
+                <nav class="lang-toggle" aria-label="Language"><a class="lang-btn active" href="/" hreflang="en" lang="en" aria-label="EN — English">EN</a><a class="lang-btn" href="/landing-id" hreflang="id" lang="id" aria-label="ID — Bahasa Indonesia">ID</a></nav>
+                <a href="/#contact" class="btn btn-primary btn-sm nav-cta-btn">Free Consultation</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Open or close navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-      </div>
-      <div>
-        <span class="font-extrabold text-lg tracking-tight text-white block">NexWave Tech</span>
-        <span class="text-xs text-slate-400 block -mt-1">Smart Manufacturing &amp; Custom Apps</span>
-      </div>
+    </header>
+    <div class="nav-backdrop" id="navBackdrop" hidden></div>
+    <main id="mainContent">
+<section class="error-page">
+        <div class="container">
+            <span class="badge badge-request">Maintenance · Pemeliharaan</span>
+            <h1>We are performing scheduled maintenance</h1>
+            <p>The NexWave Tech website is temporarily unavailable while we apply updates. Please check back shortly. Website NexWave Tech sedang dalam pemeliharaan terjadwal dan akan segera kembali.</p>
+            <div class="panel status-card">
+                <div class="status-head">
+                    <span class="status-label">Need to reach us in the meantime?</span>
+                    <span class="badge">NexWave Tech</span>
+                </div>
+                <ul class="status-list"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Project inquiries</strong><br>Message us on WhatsApp or email hello@nexwave.tech.</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Existing projects</strong><br>Your usual project contact remains available.</span></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Live demos</strong><br>Demo systems follow the demo server hours: 08.00–22.00 WIB.</span></li></ul>
+                <p class="panel-note">We do not guarantee uninterrupted availability during maintenance windows.</p>
+            </div>
+            <div class="error-actions">
+                <a class="btn btn-wa" href="https://wa.me/6285624538522?text=Halo%20NexWave%20Tech%2C%20saya%20ingin%20konsultasi%20gratis%20mengenai%20kebutuhan%20software%20atau%20AI%20untuk%20bisnis%20saya." target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat on WhatsApp</a>
+                <a class="btn btn-outline" href="mailto:hello@nexwave.tech"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email the team</a>
+                <a class="btn btn-outline" href="/">Try the main site<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            </div>
+        </div>
+    </section>
+    </main>
+    <footer class="footer" id="siteFooter">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="brand" aria-label="NexWaveTech home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V8l4.5 4L12 6l4.5 6L21 8v8"/></svg></span><span>NexWave<span class="text-accent">Tech</span></span></a>
+                    <p>Software house and SaaS studio from Indonesia. We build web and mobile apps, operations systems, and practical AI automation.</p>
+                    <a class="footer-mail" href="mailto:hello@nexwave.tech"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>hello@nexwave.tech</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul><li><a href="/services/web-mobile">Web &amp; Mobile Apps</a></li><li><a href="/services/enterprise-systems">Enterprise Systems &amp; WMS</a></li><li><a href="/services/ui-ux-design">UI/UX &amp; Product Design</a></li><li><a href="/services/cloud-devops">Cloud, DevOps &amp; Maintenance</a></li><li><a href="/services/ai-automation">AI Agents &amp; Automation</a></li><li><a href="/services/saas-development">SaaS Product Development</a></li><li><a href="/services/billing-payments">Subscription, Billing &amp; Payments</a></li><li><a href="/services/api-integration">API &amp; System Integration</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Products</h3>
+                    <ul><li><a href="https://talkozy.web.id" target="_blank" rel="noopener noreferrer">Talkozy</a></li><li><a href="https://hematin.biz.id" target="_blank" rel="noopener noreferrer">Hematin</a></li><li><a href="https://team.nexwave.tech" target="_blank" rel="noopener noreferrer">NexWaveTeam</a></li><li><a href="/#products">Enterprise WMS</a></li><li><a href="/#products">Resto &amp; Cafe POS</a></li><li><a href="/#products">All projects</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul><li><a href="/#about">About us</a></li><li><a href="/#process">How we work</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/#contact">Contact</a></li><li><a href="/status">System status</a></li></ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul><li><a href="/case-studies/talkozy">Case study: Talkozy</a></li><li><a href="/case-studies/hematin">Case study: Hematin</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/sitemap.xml">Sitemap</a></li></ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 NexWave Tech. All rights reserved.</span>
+                <span>Built in Indonesia · <a href="mailto:hello@nexwave.tech">hello@nexwave.tech</a></span>
+            </div>
+        </div>
+    </footer>
+    <div class="floating-actions" id="floatingActions">
+        <button class="fab fab-nexy" type="button" data-open-nexy aria-haspopup="dialog" aria-label="Ask Nexy, the NexWave Tech AI project consultant">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg><span class="fab-label">Ask Nexy</span>
+        </button>
+        <a class="fab fab-wa" href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20would%20like%20a%20free%20consultation%20about%20a%20software%20or%20AI%20project%20for%20my%20business." target="_blank" rel="noopener noreferrer" aria-label="Chat with NexWave Tech on WhatsApp">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="fab-label">WhatsApp</span>
+        </a>
     </div>
-
-    <a href="https://www.nexwave.tech/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors bg-slate-900/80 border border-slate-800 px-3.5 py-2 rounded-xl">
-      🌐 nexwave.tech
-    </a>
-  </header>
-
-  <!-- Main Status Hero Card -->
-  <main class="max-w-2xl mx-auto w-full my-auto py-12 z-10 text-center space-y-8">
-    <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 text-xs font-bold text-amber-400 tracking-wide uppercase">
-      ⚡ Demo Server Offline Temporary
-    </div>
-
-    <div class="space-y-4">
-      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-        Server Demo Sedang Diluar Jam Operasional
-      </h1>
-      <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mx-auto">
-        Sistem <strong class="text-slate-200">NexWaveTeam AI OS</strong> dan Suite Produk Manufaktur (<strong class="text-slate-200">WHS, PPIC, Logistik</strong>) saat ini dalam jadwal pemeliharaan server demo lokal.
-      </p>
-    </div>
-
-    <!-- Operating Hours Info Box -->
-    <div class="rounded-3xl border border-slate-800 bg-slate-900/80 backdrop-blur-md p-6 shadow-2xl text-left space-y-4 max-w-lg mx-auto">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-          🛡️ Jam Operasional Server Demo
-        </span>
-        <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
-          08.00 – 22.00 WIB
-        </span>
-      </div>
-
-      <ul class="space-y-2.5 text-xs text-slate-300">
-        <li class="flex items-start gap-2.5">
-          <span class="text-emerald-400 font-bold">✓</span>
-          <span><strong>WMS &amp; FEFO Stock Ledger</strong>: Siap dites untuk manajemen stok pabrik &amp; batch.</span>
-        </li>
-        <li class="flex items-start gap-2.5">
-          <span class="text-emerald-400 font-bold">✓</span>
-          <span><strong>12 Karyawan AI Digital</strong>: Siap mengotomatisasi marketing &amp; copywriting Threads.</span>
-        </li>
-        <li class="flex items-start gap-2.5">
-          <span class="text-emerald-400 font-bold">✓</span>
-          <span><strong>Custom Enterprise Dev</strong>: Siap dikembangkan untuk kebutuhan kustom perusahaan &amp; UMKM.</span>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Call to Action Buttons -->
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-      <a href="#" onclick="openContact('wa', event)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 cursor-pointer">
-        📞 Minta Schedule Live Demo 24/7
-      </a>
-
-      <a href="https://www.nexwave.tech/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-800 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-all duration-200">
-        Kunjungi Website Utama →
-      </a>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="max-w-5xl mx-auto w-full text-center text-xs text-slate-500 z-10 pt-8 border-t border-slate-900">
-    <p>© 2026 NexWave Tech. Smart Manufacturing Systems &amp; AI Agency OS.</p>
-  </footer>
-
-  <script>
-    function openContact(type, event) {
-      if (event) event.preventDefault();
-      if (type === 'wa') {
-        const country = '62';
-        const num1 = '856';
-        const num2 = '2453';
-        const num3 = '8522';
-        const msg = encodeURIComponent('Halo NexWave Tech, saya ingin jadwal Live Demo Sistem Manufaktur dan AI OS');
-        window.open('https://wa.me/' + country + num1 + num2 + num3 + '?text=' + msg, '_blank');
-      }
-    }
-  </script>
+    <dialog class="nexy-dialog" id="nexyDialog" aria-labelledby="nexyTitle" aria-describedby="nexySubtitle">
+        <div class="nexy-shell">
+            <div class="nexy-head">
+                <div class="nexy-head-title">
+                    <div class="nexy-avatar" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg></div>
+                    <div>
+                        <h2 id="nexyTitle">Nexy</h2>
+                        <p id="nexySubtitle">AI project consultant · early estimates</p>
+                    </div>
+                </div>
+                <button class="nexy-close" type="button" data-close-nexy aria-label="Close chat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </div>
+            <div class="nexy-body">
+                <div class="nexy-chat-thread" id="nexyChatThread" role="log" aria-live="polite" aria-label="Chat with Nexy"></div>
+                <div class="nexy-quick-replies" id="nexyQuickReplies" aria-label="Suggested questions"></div>
+                <div class="quote-result-box" id="nexyResult" hidden>
+                    <span class="result-badge">Early estimate</span>
+                    <div class="res-title" id="resTitle"></div>
+                    <div class="res-note" id="resNote"></div>
+                    <div class="res-grid">
+                        <div class="res-item"><span class="res-label">Price range</span><span class="res-val" id="resPrice"></span></div>
+                        <div class="res-item"><span class="res-label">Timeline</span><span class="res-val" id="resTime"></span></div>
+                        <div class="res-item"><span class="res-label">Suggested stack</span><span class="res-val" id="resStack"></span></div>
+                    </div>
+                    <div class="res-features-wrap">
+                        <span class="res-label">Suggested scope</span>
+                        <ul class="res-features" id="resFeatures"></ul>
+                    </div>
+                </div>
+                <div class="nexy-lead-box" id="nexyLeadBox" hidden>
+                    <h3>Send this summary to Tim NexWave</h3>
+                    <p>Leave a WhatsApp number or email. Your conversation summary goes straight to our team.</p>
+                    <div class="nexy-lead-grid">
+                        <div class="form-group">
+                            <label for="leadName">Name</label>
+                            <input class="form-input" id="leadName" name="leadName" type="text" maxlength="120" autocomplete="name" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="leadWa">WhatsApp</label>
+                            <input class="form-input" id="leadWa" name="leadWa" type="tel" maxlength="30" autocomplete="tel" placeholder="0812… or +62…">
+                        </div>
+                    </div>
+                    <div class="form-group nexy-lead-email">
+                        <label for="leadEmail">Email</label>
+                        <input class="form-input" id="leadEmail" name="leadEmail" type="email" maxlength="160" autocomplete="email" placeholder="you@company.com">
+                    </div>
+                    <div class="form-honeypot" aria-hidden="true">
+                        <label for="leadCompany">Leave this field empty</label>
+                        <input id="leadCompany" name="leadCompany" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+                    <div class="nexy-lead-status" id="nexyLeadStatus" role="status" aria-live="polite" hidden></div>
+                    <div class="nexy-lead-actions">
+                        <button class="btn btn-primary btn-sm" id="nexySendLead" type="button">Send to Team</button>
+                        <a class="btn btn-wa btn-sm" id="nexyWaBtn" href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20would%20like%20a%20free%20consultation%20about%20a%20software%20or%20AI%20project%20for%20my%20business." target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Continue on WhatsApp</a>
+                    </div>
+                </div>
+                <form class="nexy-form" id="nexyForm" novalidate>
+                    <div class="nexy-input-row">
+                        <textarea class="form-input" id="nexyPrompt" name="nexyPrompt" rows="1" maxlength="1600" placeholder="Ask about services, timeline, or describe your project…" aria-label="Ask about services, timeline, or describe your project…"></textarea>
+                        <button class="btn btn-primary nexy-send-btn" id="nexySendBtn" type="submit">Send</button>
+                    </div>
+                </form>
+                <div class="nexy-toolbar">
+                    <button class="nexy-link-btn" id="nexyToggleLead" type="button">Leave contact details</button>
+                    <button class="nexy-link-btn" id="nexyReset" type="button">New chat</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
 </body>
 </html>

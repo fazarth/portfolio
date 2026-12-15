@@ -5,10 +5,11 @@
  * Routes:
  *   POST /       legacy one-shot estimate, or a chat request when `messages` is present
  *   POST /chat   conversational project consultant
+ *   POST /lead   lead capture from the contact form and Nexy chat
  *   GET  /health simple deployment check
  *
- * ponytail: KV-free fixed-window rate limit per IP (resets on isolate churn).
- *           Swap to Durable Object / KV counter when abuse shows up in logs.
+ * Rate limiting uses the optional RATE_KV binding when available and falls
+ * back to an in-memory fixed-window counter per isolate.
  */
 
 const ALLOWED_ORIGINS = [
@@ -31,6 +32,9 @@ const WINDOW_MS = 60_000;
 const MAX_REQ_PER_WINDOW = 6;
 const MAX_CHAT_PER_WINDOW = 14;
 const MAX_BODY_BYTES = 64_000;
+const AI_DEADLINE_MS = 25_000;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^\+?[0-9][0-9\s\-().]{6,19}$/;
 
 // Realistic 2026 Indonesian SME-to-Enterprise ranges starting from Rp 500 ribu.
 const PRICING_GUIDE = `- Landing page atau website company profile simpel: Rp 500 ribu - 3 juta, 2-5 hari.
@@ -73,9 +77,24 @@ function json(body, status, origin) {
   });
 }
 
-function rateLimited(ip, limit = MAX_REQ_PER_WINDOW, bucket = 'default') {
+async function rateLimited(env, ip, limit = MAX_REQ_PER_WINDOW, bucket = 'default') {
   const now = Date.now();
   const key = `${bucket}:${ip}`;
+
+  if (env && env.RATE_KV && typeof env.RATE_KV.get === 'function') {
+    try {
+      const kvKey = `rl:${bucket}:${ip}:${Math.floor(now / WINDOW_MS)}`;
+      const current = Number(await env.RATE_KV.get(kvKey)) || 0;
+      if (current >= limit) return true;
+      await env.RATE_KV.put(kvKey, String(current + 1), {
+        expirationTtl: Math.ceil(WINDOW_MS / 1000) + 30,
+      });
+      return false;
+    } catch {
+      // Fall through to the in-memory limiter if KV is unavailable.
+    }
+  }
+
   const rec = hits.get(key);
   if (!rec || now > rec.resetAt) {
     hits.set(key, { n: 1, resetAt: now + WINDOW_MS });
@@ -84,6 +103,15 @@ function rateLimited(ip, limit = MAX_REQ_PER_WINDOW, bucket = 'default') {
   }
   rec.n += 1;
   return rec.n > limit;
+}
+
+function bilingual(lang, id, en) {
+  return lang === 'id' ? id : en;
+}
+
+function isValidPhone(value) {
+  const digits = String(value || '').replace(/\D/g, '');
+  return digits.length >= 8 && digits.length <= 15 && PHONE_RE.test(value);
 }
 
 function cleanText(value) {
@@ -127,8 +155,13 @@ async function callNexaAI(env, messages, maxTokens, validateJson = false) {
   let sawReachable = false;
   let lastMalformed = false;
 
+  const deadline = Date.now() + AI_DEADLINE_MS;
+
   for (const model of candidates) {
-    const timeoutMs = model.endsWith('-free') ? FREE_TIMEOUT_MS : PAID_TIMEOUT_MS;
+    const remaining = deadline - Date.now();
+    if (remaining < 250) break;
+    const baseTimeout = model.endsWith('-free') ? FREE_TIMEOUT_MS : PAID_TIMEOUT_MS;
+    const timeoutMs = Math.min(baseTimeout, remaining);
     let upstream;
     try {
       upstream = await fetch(`${baseUrl}/chat/completions`, {
@@ -242,7 +275,7 @@ Current server time: ${wibNow} WIB.
 ROLE
 - Answer visitor questions about NexWave Tech services, portfolio, timeline, and realistic 2026 pricing directly and naturally.
 - Understand what they actually need, suggest the smallest useful version first, and give a clear price and timeline range.
-- Invite interested visitors to leave their Name and WhatsApp/Email in the form or chat with Tim NexWave on WhatsApp (+62 856-2453-8522).
+- Invite interested visitors to leave their Name and WhatsApp/Email in the form, chat with Tim NexWave on WhatsApp (+62 856-2453-8522), or email hello@nexwave.tech.
 - Tim NexWave confirms the final scope, price, and schedule.
 
 ANTI-SLOP COPYWRITING (STRICT)
@@ -255,7 +288,7 @@ ANTI-SLOP COPYWRITING (STRICT)
 - Good Indonesian tone example: "Bisa. Untuk chatbot web yang sekaligus cek stok, kisarannya Rp 3-7 juta dengan waktu pengerjaan 1-2 minggu. Data stok tokonya sekarang di WooCommerce, Shopify, atau database sendiri?"
 
 SCOPE
-1. Services: web apps, mobile/Flutter apps, PWA, WMS/ERP/MES, AI chatbots/agents/RAG, workflow automation, API integration, maintenance.
+1. Services: web & mobile apps, enterprise systems (WMS/ERP/MES), UI/UX & product design, cloud/DevOps & maintenance, AI agents & automation, SaaS product development, billing & payments (QRIS, virtual accounts, subscriptions, webhooks), and API/system integration.
 2. If off-topic, answer briefly and steer back to how NexWave Tech can help their business or app.
 3. Never ask for passwords, ID numbers, or payment card details.
 4. Never invent clients, metrics, certifications, or product names outside the catalog below.
@@ -274,19 +307,17 @@ PRICING RULES
 - Set priceNote to "${priceNote}" plus a short assumption (e.g. "Asumsi integrasi API stok toko.").
 - If budget is tight, suggest starting with a smaller phase 1 MVP instead of promising discounts.
 
-PORTFOLIO PATTERNS (proof, not off-the-shelf SKUs)
-- Enterprise WMS: warehouse operations, PO to GR, put away, FEFO picking, returns, cycle count, stock aging, barcode, ERP integration.
-- NexWave Manufacture: multi-tenant MES with PPIC planning, FEFO stock, logistics, and offline-capable operator PWA.
-- NexWaveTeam: agency OS with CRM, delivery management, content studio, multi-agent pipeline, and client portal.
-- WhatsApp AI Assistant: LLM customer service on WhatsApp with brand persona and handover ke Tim CS.
-- Sciens AI: RAG workspace for company documents with contextual answers.
-- Dreamscape Tour & Trip: booking platform with real-time inventory, SEO, and reservation flow.
-- Hematin: Flutter household app for kitchen stock, expenses, and smart recipes.
-- Nexora: project management with Kanban, Gantt, sprint planning, and multi-workspace collaboration.
-- Talkozy Voice Coach: voice-based English coaching with personalised learning flows.
-- Resto & Cafe POS: F&B cashier, table layout, KDS, split bill, Bluetooth thermal print, dynamic QRIS.
-- LMS Modular & CBT: 28 switchable modules, anti-cheat CBT engine, QR attendance, automated certificates.
-- Kiwari Journal: high-traffic media publication and community forum with SSR.
+PORTFOLIO & LIVE PRODUCTS (proof, not off-the-shelf SKUs)
+- Talkozy (live at talkozy.web.id): AI Speaking Studio for English speaking practice. Two-way voice conversation, per-sentence feedback on grammar, word choice, pronunciation, pace and filler words, Free/IELTS/TOEFL/TOEIC/Job Interview tracks, automatic SRS vocabulary, and daily free minutes plus prepaid minute packs and monthly plans.
+- Hematin (live at hematin.biz.id and Google Play id.hematin.app): Android family finance app built with Flutter. Multi-wallet cashbook, 50/30/20 budget planner, receipt OCR that adds items to kitchen stock with expiry reminders and recipe ideas, AI chat and voice transaction agent, and Family Pack sync with server-side subscription validation.
+- NexWaveTeam (live at team.nexwave.tech): AI agency operating system with CRM, delivery management, content studio, multi-agent pipelines, and client portal.
+- Enterprise WMS: warehouse operations, PO to GR, put away, FEFO picking, returns, cycle count, stock aging, mobile QR scanning, and ERP API integration.
+- NexWave Manufacture Suite: multi-tenant manufacturing suite with WHS stock opname and FEFO, PPIC planning, logistics, and an offline-capable operator PWA.
+- Resto & Cafe POS: F&B cashier, table layout, kitchen display system (KDS), split bill, Bluetooth thermal receipts, and dynamic QRIS.
+- LMS Modular & CBT: modular learning platform with anti-cheat computer-based testing, QR attendance, and automated digital certificates.
+- Custom System Development: custom PWA, ERP, web, mobile, or AI builds tailored to a workflow.
+
+When mentioning proof, refer only to products in this list. Do not claim client names, metrics, certifications, or products outside it.
 
 OUTPUT
 Return exactly one raw JSON object. No markdown, no code fences, no commentary before or after.
@@ -405,6 +436,7 @@ async function sendLeadLog(env, record) {
         Authorization: `Bearer ${env.NEXA_API_KEY}`,
       },
       body: JSON.stringify(record),
+      signal: AbortSignal.timeout(10_000),
     });
     return res.ok;
   } catch {
@@ -420,7 +452,7 @@ function logToNexa(env, ctx, record) {
 }
 
 async function handleChat(body, env, origin, ip, request, ctx) {
-  if (rateLimited(ip, MAX_CHAT_PER_WINDOW, 'chat')) {
+  if (await rateLimited(env, ip, MAX_CHAT_PER_WINDOW, 'chat')) {
     return json(
       { error: 'Too many messages. Please wait a minute.', code: 'rate_limited' },
       429,
@@ -486,7 +518,7 @@ async function handleChat(body, env, origin, ip, request, ctx) {
 }
 
 async function handleLegacy(body, env, origin, ip, request, ctx) {
-  if (rateLimited(ip, MAX_REQ_PER_WINDOW, 'legacy')) {
+  if (await rateLimited(env, ip, MAX_REQ_PER_WINDOW, 'legacy')) {
     return json({ error: 'Too many requests. Please wait a minute.' }, 429, origin);
   }
   if (body.prompt != null && typeof body.prompt !== 'string') {
@@ -537,23 +569,66 @@ async function handleLegacy(body, env, origin, ip, request, ctx) {
 }
 
 async function handleLead(body, env, origin, ip, request) {
-  if (rateLimited(ip, MAX_REQ_PER_WINDOW, 'lead')) {
-    return json({ error: 'Too many requests. Please wait a minute.' }, 429, origin);
+  if (await rateLimited(env, ip, MAX_REQ_PER_WINDOW, 'lead')) {
+    return json({ error: 'Too many requests. Please wait a minute.', code: 'rate_limited' }, 429, origin);
   }
 
   const name = cleanText(body.name).slice(0, 120);
   const whatsapp = cleanText(body.whatsapp).slice(0, 60);
   const email = cleanText(body.email).slice(0, 160);
   const notes = cleanText(body.notes).slice(0, 1000);
+  const company = cleanText(body.company);
   const lang = body.lang === 'id' ? 'id' : 'en';
+
+  // Honeypot: real visitors never see or fill this field.
+  if (company) {
+    return json(
+      {
+        ok: true,
+        message: bilingual(
+          lang,
+          'Terima kasih! Data dan ringkasan kebutuhanmu sudah masuk ke Tim NexWave Tech.',
+          'Thank you! Your contact and project summary have been sent to the NexWave Tech team.'
+        ),
+      },
+      200,
+      origin
+    );
+  }
 
   if (!whatsapp && !email && !notes) {
     return json(
       {
-        error:
-          lang === 'id'
-            ? 'Isi minimal nomor WhatsApp, email, atau catatan kebutuhan.'
-            : 'Please provide at least a WhatsApp number, email, or project note.',
+        error: bilingual(
+          lang,
+          'Isi minimal nomor WhatsApp, email, atau catatan kebutuhan.',
+          'Please provide at least a WhatsApp number, email, or project note.'
+        ),
+        code: 'lead_required',
+      },
+      400,
+      origin
+    );
+  }
+  if (email && !EMAIL_RE.test(email)) {
+    return json(
+      {
+        error: bilingual(lang, 'Format email tidak valid.', 'Please enter a valid email address.'),
+        code: 'invalid_email',
+      },
+      400,
+      origin
+    );
+  }
+  if (whatsapp && !isValidPhone(whatsapp)) {
+    return json(
+      {
+        error: bilingual(
+          lang,
+          'Format nomor WhatsApp tidak valid.',
+          'Please enter a valid WhatsApp number.'
+        ),
+        code: 'invalid_phone',
       },
       400,
       origin
@@ -569,6 +644,7 @@ async function handleLead(body, env, origin, ip, request) {
     ip,
     lang,
     page: cleanText(body.page).slice(0, 500) || null,
+    source: cleanText(body.source).slice(0, 40) || 'website',
     userMessage: cleanText(lastUser?.content).slice(0, 4000) || notes,
     assistantReply: cleanText(lastAssistant?.content).slice(0, 4000),
     stage: 'lead',
@@ -582,10 +658,12 @@ async function handleLead(body, env, origin, ip, request) {
   if (!okLogged) {
     return json(
       {
-        error:
-          lang === 'id'
-            ? 'Gagal mencatat prospek saat ini. Silakan hubungi tim kami lewat WhatsApp.'
-            : 'Unable to save lead right now. Please reach our team via WhatsApp.',
+        error: bilingual(
+          lang,
+          'Gagal mencatat prospek saat ini. Silakan hubungi tim kami lewat WhatsApp.',
+          'Unable to save lead right now. Please reach our team via WhatsApp.'
+        ),
+        code: 'lead_log_failed',
       },
       502,
       origin
@@ -595,10 +673,11 @@ async function handleLead(body, env, origin, ip, request) {
   return json(
     {
       ok: true,
-      message:
-        lang === 'id'
-          ? 'Terima kasih! Data dan ringkasan kebutuhanmu sudah masuk ke Tim NexWave Tech.'
-          : 'Thank you! Your contact and project summary have been sent to the NexWave Tech team.',
+      message: bilingual(
+        lang,
+        'Terima kasih! Data dan ringkasan kebutuhanmu sudah masuk ke Tim NexWave Tech.',
+        'Thank you! Your contact and project summary have been sent to the NexWave Tech team.'
+      ),
     },
     200,
     origin
@@ -621,10 +700,7 @@ export default {
         {
           ok: true,
           service: 'nexwave-quote-api',
-          baseUrl: env.NEXA_BASE_URL || NEXA_BASE_URL,
-          model: env.NEXA_MODEL || MODEL,
           configured: Boolean(env.NEXA_API_KEY),
-          leadLogging: true,
         },
         200,
         origin

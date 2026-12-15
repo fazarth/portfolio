@@ -1,40 +1,237 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.nexwave.tech/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/landing-id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/"/>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/landing-id.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/"/>
   </url>
   <url>
-    <loc>https://www.nexwave.tech/landing-id.html</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/landing-id.html"/>
+    <loc>https://www.nexwave.tech/landing-id</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/landing-id"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://team.nexwave.tech/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.nexwave.tech/services/web-mobile</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/web-mobile"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/web-mobile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/web-mobile"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://trip.nexwave.tech/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.nexwave.tech/layanan/web-mobile</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/web-mobile"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/web-mobile"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/web-mobile"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/services/enterprise-systems</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/enterprise-systems"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/enterprise-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/enterprise-systems"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/layanan/enterprise-systems</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/enterprise-systems"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/enterprise-systems"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/enterprise-systems"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/services/ui-ux-design</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/ui-ux-design"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/ui-ux-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/ui-ux-design"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/layanan/ui-ux-design</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/ui-ux-design"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/ui-ux-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/ui-ux-design"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/services/cloud-devops</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/cloud-devops"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/cloud-devops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/cloud-devops"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/layanan/cloud-devops</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/cloud-devops"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/cloud-devops"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/cloud-devops"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/services/ai-automation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/ai-automation"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/layanan/ai-automation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/ai-automation"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/services/saas-development</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/saas-development"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/saas-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/saas-development"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/layanan/saas-development</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/saas-development"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/saas-development"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/saas-development"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/services/billing-payments</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/billing-payments"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/billing-payments"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/billing-payments"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/layanan/billing-payments</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/billing-payments"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/billing-payments"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/billing-payments"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/services/api-integration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/api-integration"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/api-integration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/api-integration"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/layanan/api-integration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/services/api-integration"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/layanan/api-integration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/services/api-integration"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/case-studies/talkozy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/case-studies/talkozy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/studi-kasus/talkozy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/case-studies/talkozy"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://hematin.nexwave.tech/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.nexwave.tech/studi-kasus/talkozy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/case-studies/talkozy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/studi-kasus/talkozy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/case-studies/talkozy"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/case-studies/hematin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/case-studies/hematin"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/studi-kasus/hematin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/case-studies/hematin"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/studi-kasus/hematin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/case-studies/hematin"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/studi-kasus/hematin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/case-studies/hematin"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/privasi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/privacy"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/privasi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/privacy"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/privasi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/privacy"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/syarat-ketentuan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/terms"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.nexwave.tech/syarat-ketentuan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nexwave.tech/terms"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.nexwave.tech/syarat-ketentuan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.nexwave.tech/terms"/>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

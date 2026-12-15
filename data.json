@@ -1,20 +1,83 @@
 {
     "products": [
         {
+            "id": "talkozy",
+            "title": "Talkozy — AI Speaking Studio",
+            "badge": "Live",
+            "badge_id": "Live",
+            "category": "ai",
+            "showcase": true,
+            "description": "Two-way voice English practice with per-sentence grammar and pronunciation feedback, IELTS/TOEFL/TOEIC and interview tracks, SRS vocabulary, and pay-as-you-go minutes.",
+            "description_id": "Latihan speaking bahasa Inggris dua arah dengan koreksi grammar dan pelafalan per kalimat, jalur IELTS/TOEFL/TOEIC dan wawancara kerja, kartu kosakata SRS, serta saldo menit pay-as-you-go.",
+            "features": [
+                "Two-way voice conversation with real-time feedback",
+                "IELTS, TOEFL, TOEIC & job interview tracks",
+                "Automatic SRS vocabulary cards",
+                "Free 5 minutes daily + PAYG from Rp 330/minute"
+            ],
+            "features_id": [
+                "Percakapan suara dua arah dengan koreksi real-time",
+                "Jalur IELTS, TOEFL, TOEIC & wawancara kerja",
+                "Kartu kosakata SRS otomatis",
+                "Gratis 5 menit/hari + saldo PAYG mulai Rp 330/menit"
+            ],
+            "icon": "voice",
+            "image": "assets/portfolio/talkozy.webp",
+            "link": "https://talkozy.web.id",
+            "buttonText": "Open Talkozy",
+            "buttonText_id": "Buka Talkozy",
+            "comingSoon": false
+        },
+        {
+            "id": "hematin-app",
+            "title": "Hematin — Family Finance App",
+            "badge": "Live",
+            "badge_id": "Live",
+            "category": "web",
+            "showcase": true,
+            "description": "Personal and family finance app for Android: multi-wallet cashbook, 50/30/20 budgeting, an AI chat and voice agent, and receipt OCR that adds kitchen stock with expiry reminders and recipe ideas.",
+            "description_id": "Aplikasi keuangan pribadi dan keluarga untuk Android: kas multi-dompet, jatah bulanan 50/30/20, agen AI chat dan suara, serta scan struk OCR yang otomatis menambah stok dapur lengkap dengan pengingat kadaluarsa dan ide resep.",
+            "features": [
+                "Multi-wallet cashbook & 50/30/20 budget planner",
+                "Receipt OCR to kitchen stock & expiry reminders",
+                "AI chat and voice transaction agent",
+                "Shared family cashbook on Android (Google Play)"
+            ],
+            "features_id": [
+                "Buku kas multi-dompet & perencana anggaran 50/30/20",
+                "Scan struk OCR ke stok dapur & pengingat kadaluarsa",
+                "Agen transaksi AI chat dan suara",
+                "Buku kas keluarga bersama di Android (Flutter)"
+            ],
+            "icon": "finance",
+            "image": "assets/portfolio/hematin.webp",
+            "link": "https://hematin.biz.id",
+            "buttonText": "Open Hematin",
+            "buttonText_id": "Buka Hematin",
+            "comingSoon": false
+        },
+        {
             "id": "nexwaveteam",
             "title": "NexWaveTeam AI Agency OS",
             "badge": "Live",
+            "badge_id": "Live",
             "category": "ai",
             "featured": true,
-            "description": "Next-gen 2026 AI agency operating system: CRM, delivery management, automated content studio, multi-agent AI pipelines, & client portal.",
-            "description_id": "Sistem operasi agency AI generasi 2026: CRM, manajemen delivery, content studio otomatis, multi-agent AI pipeline, & client portal.",
+            "description": "AI agency operating system: CRM, delivery management, automated content studio, multi-agent AI pipelines, and client portal.",
+            "description_id": "Sistem operasi agency AI: CRM, manajemen delivery, content studio otomatis, multi-agent AI pipeline, dan portal klien.",
             "features": [
                 "12 AI Employees",
                 "Content Studio Threads",
                 "Multi-Agent Pipelines",
                 "Client Portal Token"
             ],
-            "icon": "ai",
+            "features_id": [
+                "12 Karyawan AI",
+                "Content Studio Threads",
+                "Multi-Agent Pipeline",
+                "Token Portal Klien"
+            ],
+            "icon": "team",
             "link": "https://team.nexwave.tech",
             "buttonText": "Open Live App",
             "buttonText_id": "Buka Aplikasi Live",
@@ -24,15 +87,21 @@
             "id": "warehouse",
             "title": "Enterprise WMS",
             "badge": "Ready",
+            "badge_id": "Siap",
             "category": "enterprise",
-            "featured": false,
-            "description": "Warehouse Management System: PO→GR→Put Away, FEFO pick→pack→ship, returns, cycle count, stock aging, mobile barcode scanning & ERP API.",
-            "description_id": "Warehouse Management System: PO→GR→Put Away, FEFO pick→pack→ship, retur, cycle count, aging stok, mobile barcode scan & ERP API.",
+            "description": "Warehouse Management System: PO to GR, put away, FEFO pick, pack, and ship, returns, cycle count, stock aging, mobile barcode scanning, and ERP API.",
+            "description_id": "Warehouse Management System: PO ke GR, put away, FEFO pick, pack, dan ship, retur, cycle count, aging stok, scan barcode mobile, dan ERP API.",
             "features": [
                 "FEFO Allocation",
                 "Bin + Batch Stock Ledger",
                 "QR Scan Mobile PWA",
                 "REST API ERP Integration"
+            ],
+            "features_id": [
+                "Alokasi FEFO",
+                "Stock Ledger Bin + Batch",
+                "PWA Mobile Scan QR",
+                "Integrasi ERP REST API"
             ],
             "icon": "warehouse",
             "link": "action:wa_product",
@@ -44,57 +113,75 @@
             "id": "manufacture",
             "title": "NexWave Manufacture Suite",
             "badge": "Ready",
+            "badge_id": "Siap",
             "category": "enterprise",
-            "featured": false,
-            "description": "Manufacturing Execution Suite: multi-tenant core (identity/JWT), WHS stock opname & FEFO allocation, PPIC planning, logistics, and operator PWA with offline queue.",
-            "description_id": "Manufacturing Execution Suite: core multi-tenant (identity/JWT), WHS stock opname & alokasi FEFO, planning PPIC, logistik, dan PWA operator dengan offline queue.",
+            "description": "Manufacturing execution suite: multi-tenant core (identity/JWT), WHS stock opname and FEFO allocation, PPIC planning, logistics, and an offline-capable operator PWA.",
+            "description_id": "Manufacturing execution suite: core multi-tenant (identity/JWT), WHS stock opname dan alokasi FEFO, planning PPIC, logistik, dan PWA operator dengan offline queue.",
             "features": [
                 "Multi-Tenant Core (JWT)",
                 "WHS Stock Opname + FEFO",
                 "Operator PWA Offline Queue",
                 "PPIC & Logistics"
             ],
-            "icon": "warehouse",
+            "features_id": [
+                "Core Multi-Tenant (JWT)",
+                "WHS Stock Opname + FEFO",
+                "PWA Operator Offline Queue",
+                "PPIC & Logistik"
+            ],
+            "icon": "factory",
             "link": "action:wa_product",
             "buttonText": "Request Live Demo",
             "buttonText_id": "Minta Demo Sistem",
             "comingSoon": false
         },
         {
-            "id": "talkozy",
-            "title": "Talkozy AI Voice Coach",
-            "badge": "Ready",
-            "category": "ai",
-            "featured": false,
-            "description": "Interactive AI-powered voice English coach: JWT cookie auth, personalized learning flows, & Whisper/Kokoro audio model integration.",
-            "description_id": "Pelatih bahasa Inggris interaktif suara berbasis AI: JWT cookie auth, flow pembelajaran personal, & integrasi model audio Whisper/Kokoro.",
-            "features": [
-                "Whisper STT Accent Support",
-                "Kokoro Natural Voice TTS",
-                "Real-Time Grammar Feedback",
-                "Interview & Presentation Modes"
-            ],
-            "icon": "ai",
-            "link": "action:wa_product",
-            "buttonText": "Request Demo",
-            "buttonText_id": "Minta Demo",
-            "comingSoon": false
-        },
-        {
             "id": "resto-pos",
             "title": "Resto & Cafe POS",
             "badge": "Ready",
+            "badge_id": "Siap",
             "category": "web",
-            "featured": false,
-            "description": "Modern F&B cashier and kitchen workflow system with table layout, Kitchen Display System (KDS), split bill, Bluetooth thermal receipts, and dynamic QRIS.",
-            "description_id": "Aplikasi kasir F&B dengan manajemen meja, Kitchen Display System (KDS), split bill, cetak struk thermal Bluetooth, dan QRIS dinamis.",
+            "description": "F&B cashier and kitchen workflow with table layout, Kitchen Display System (KDS), split bill, Bluetooth thermal receipts, and dynamic QRIS.",
+            "description_id": "Kasir F&B dan alur dapur dengan manajemen meja, Kitchen Display System (KDS), split bill, struk thermal Bluetooth, dan QRIS dinamis.",
             "features": [
                 "Kitchen Display System (KDS)",
                 "QRIS & Split Bill",
                 "Thermal Bluetooth Print",
                 "Real-Time Sales & Stock"
             ],
+            "features_id": [
+                "Kitchen Display System (KDS)",
+                "QRIS & Split Bill",
+                "Cetak Thermal Bluetooth",
+                "Penjualan & Stok Real-Time"
+            ],
             "icon": "pos",
+            "link": "action:wa_product",
+            "buttonText": "Request Live Demo",
+            "buttonText_id": "Minta Demo Sistem",
+            "comingSoon": false
+        },
+        {
+            "id": "lms-cbt",
+            "title": "LMS Modular & CBT",
+            "badge": "Ready",
+            "badge_id": "Siap",
+            "category": "enterprise",
+            "description": "Modular learning platform with anti-cheat Computer-Based Testing (CBT), question randomization, QR attendance, and automated digital certificates.",
+            "description_id": "Platform LMS modular dengan ujian daring CBT anti-kecurangan, acak soal, presensi QR, dan sertifikat kelulusan digital otomatis.",
+            "features": [
+                "28 Switchable Modules",
+                "Anti-Cheat CBT Engine",
+                "Auto QR Certificates",
+                "Full White-Label"
+            ],
+            "features_id": [
+                "28 Modul Fleksibel",
+                "Engine CBT Anti-Cheat",
+                "Sertifikat QR Otomatis",
+                "White-Label Penuh"
+            ],
+            "icon": "lms",
             "link": "action:wa_product",
             "buttonText": "Request Live Demo",
             "buttonText_id": "Minta Demo Sistem",
@@ -104,60 +191,26 @@
             "id": "custom-project",
             "title": "Custom System Development",
             "badge": "Request",
+            "badge_id": "Custom",
             "category": "enterprise",
-            "featured": false,
-            "description": "Have unique business requirements? We design and build custom software solutions (Mobile PWA, Enterprise ERP, SEO, or AI) tailored to your workflow.",
-            "description_id": "Punya masalah bisnis unik yang butuh solusi teknologi khusus? Kami siap merancang dan membangun sistem kustom (PWA, Enterprise ERP, SEO, atau AI) yang dipersonalisasi.",
+            "description": "Have unique business requirements? We design and build custom software (PWA, ERP, web, mobile, or AI) tailored to your workflow.",
+            "description_id": "Punya kebutuhan bisnis unik? Kami merancang dan membangun software kustom (PWA, ERP, web, mobile, atau AI) yang mengikuti alur kerja Anda.",
             "features": [
                 "Custom Architecture",
                 "Workflow-Matched Build",
                 "Enterprise Integration",
                 "Direct Engineering Support"
             ],
-            "icon": "next",
+            "features_id": [
+                "Arsitektur Kustom",
+                "Dibangun Sesuai Alur Kerja",
+                "Integrasi Enterprise",
+                "Dukungan Engineer Langsung"
+            ],
+            "icon": "custom",
             "link": "action:wa_custom",
             "buttonText": "Consult Your Project",
             "buttonText_id": "Konsultasi Project",
-            "comingSoon": false
-        },
-        {
-            "id": "lms-cbt",
-            "title": "LMS Modular & CBT",
-            "badge": "Ready",
-            "category": "enterprise",
-            "featured": false,
-            "description": "Modular learning platform with anti-cheat Computer-Based Testing (CBT), question randomization, QR attendance, and automated digital certificates.",
-            "description_id": "Platform LMS modular dengan ujian daring CBT anti-kecurangan, acak soal, presensi QR, dan sertifikat kelulusan digital otomatis.",
-            "features": [
-                "28 Switchable Modules",
-                "Anti-Cheat CBT Engine",
-                "Auto QR Certificates",
-                "Full White-Label"
-            ],
-            "icon": "lms",
-            "link": "action:wa_product",
-            "buttonText": "Request Live Demo",
-            "buttonText_id": "Minta Demo Sistem",
-            "comingSoon": false
-        },
-        {
-            "id": "hematin-app",
-            "title": "Hematin — Household App (Flutter)",
-            "badge": "Ready",
-            "category": "web",
-            "featured": false,
-            "description": "Smart household management mobile app built with Flutter. Track kitchen inventory, expenses, and AI-driven recipes in one intuitive app.",
-            "description_id": "Aplikasi manajemen rumah tangga cerdas berbasis Flutter. Membantu pelacakan stok dapur, pengeluaran, dan resep berbasis AI dalam satu genggaman intuitif.",
-            "features": [
-                "Flutter Cross-Platform",
-                "AI Kitchen Assistant",
-                "Family Sync",
-                "Expense Tracker"
-            ],
-            "icon": "finance",
-            "link": "action:wa_product",
-            "buttonText": "Request Demo",
-            "buttonText_id": "Minta Demo",
             "comingSoon": false
         }
     ]

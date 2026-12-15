@@ -3,9 +3,14 @@ main = "src/index.js"
 compatibility_date = "2026-09-01"
 account_id = "c413d5e444492d858eb3bdfe675969f2"
 
-# Custom domain: quote.nexwave.tech  (attached via --domain; api.* is taken by NEXA AI)
+# Custom domain: quote.nexwave-tech.my.id  (attached via --domain)
 # Secret (never in this file, never in the frontend):
 #   npx wrangler secret put NEXA_API_KEY
+# Optional KV-backed rate limit (recommended; falls back to in-memory without it):
+#   npx wrangler kv namespace create RATE_KV
+#   [[kv_namespaces]]
+#   binding = "RATE_KV"
+#   id = "<namespace-id-from-command-output>"
 # Deploy:
-#   npx wrangler deploy --domain quote.nexwave.tech
+#   npx wrangler deploy --domain quote.nexwave-tech.my.id
 workers_dev = false
