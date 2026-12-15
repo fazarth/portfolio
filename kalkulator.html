@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Estimasi Biaya | NexWave Tech</title>
+  <meta name="description" content="Simulasikan estimasi biaya dan durasi pengembangan website, aplikasi mobile, enterprise WMS/ERP, AI automation, atau produk SaaS di NexWave Tech.">
+  <link rel="canonical" href="https://www.nexwave.tech/kalkulator.html">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <meta name="theme-color" content="#0a1a31">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nexwave.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="/" class="brand-link" aria-label="NexWave Tech">
+        <img src="assets/logo.svg" alt="NexWave Tech" class="brand-logo" width="32" height="32">
+        <span>NexWave</span>
+        <span class="brand-tag">Tech</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <a href="/#layanan" class="nav-link" data-i18n-nav="services">Layanan</a>
+        <a href="/#kerja-sama" class="nav-link" data-i18n-nav="engagement">Model Kerja</a>
+        <a href="/#portofolio" class="nav-link" data-i18n-nav="portfolio">Portofolio</a>
+        <a href="kalkulator.html" class="nav-link active" data-i18n-nav="calc">Kalkulator Biaya</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="calc-lang-toggle" type="button" class="lang-btn">EN</button>
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Ganti tema">
+          <i data-lucide="sun-moon" style="width:18px;height:18px;"></i>
+        </button>
+        <a href="/" class="btn btn-outline header-cta" id="back-home-btn">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top:5.5rem;">
+    <section class="band-surface section" style="padding-block:3rem 4.5rem;">
+      <div class="container">
+        <div style="margin-bottom:2rem;">
+          <span class="eyebrow" id="calc-eyebrow">Kalkulator Biaya</span>
+          <h1 class="h2-section" id="calc-title" style="margin-bottom:0.5rem;">Simulasikan estimasi biaya &amp; durasi proyek Anda.</h1>
+          <p class="lead" id="calc-subtitle">
+            Pilih jenis layanan, skala fitur, model kerja sama, dan modul tambahan untuk melihat estimasi awal dalam IDR &amp; USD.
+          </p>
+        </div>
+
+        <div class="calc-layout">
+          <div>
+            <!-- 1. Service Type -->
+            <div class="calc-group">
+              <h2 class="calc-group-title" id="lbl-service">1. Jenis Layanan Utama</h2>
+              <div class="option-grid" id="service-options">
+                <button type="button" class="calc-option selected" data-service="web" data-min="5" data-max="18" data-weeks="2-5">
+                  <span class="calc-option-title">Web App / Company Portal</span>
+                  <span class="calc-option-meta">Next.js, React, CMS, Portal Klien</span>
+                </button>
+                <button type="button" class="calc-option" data-service="mobile" data-min="15" data-max="45" data-weeks="4-10">
+                  <span class="calc-option-title">Mobile App (Flutter / PWA)</span>
+                  <span class="calc-option-meta">Android, iOS, Offline Operator PWA</span>
+                </button>
+                <button type="button" class="calc-option" data-service="enterprise" data-min="35" data-max="120" data-weeks="8-16">
+                  <span class="calc-option-title">Enterprise Software (WMS / ERP)</span>
+                  <span class="calc-option-meta">Gudang FEFO, PPIC, Approval, Laporan</span>
+                </button>
+                <button type="button" class="calc-option" data-service="saas" data-min="25" data-max="85" data-weeks="6-14">
+                  <span class="calc-option-title">SaaS Product / White-label</span>
+                  <span class="calc-option-meta">Multi-tenant, Billing, Custom Domain</span>
+                </button>
+                <button type="button" class="calc-option" data-service="ai" data-min="10" data-max="35" data-weeks="2-6">
+                  <span class="calc-option-title">AI &amp; Workflow Automation</span>
+                  <span class="calc-option-meta">AI Agent, RAG, WhatsApp/Telegram Bot</span>
+                </button>
+                <button type="button" class="calc-option" data-service="uiux" data-min="4" data-max="14" data-weeks="1-3">
+                  <span class="calc-option-title">UI/UX &amp; Product Design</span>
+                  <span class="calc-option-meta">Wireframe, Prototipe, Design System</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Complexity / Scale -->
+            <div class="calc-group">
+              <h2 class="calc-group-title" id="lbl-scale">2. Skala &amp; Kompleksitas</h2>
+              <div class="option-grid" id="scale-options">
+                <button type="button" class="calc-option selected" data-scale="mvp" data-mult="1">
+                  <span class="calc-option-title">Starter / MVP</span>
+                  <span class="calc-option-meta">Fitur inti untuk validasi cepat</span>
+                </button>
+                <button type="button" class="calc-option" data-scale="growth" data-mult="1.6">
+                  <span class="calc-option-title">Menengah / Growth</span>
+                  <span class="calc-option-meta">Multi-role, dashboard analitik, integrasi API</span>
+                </button>
+                <button type="button" class="calc-option" data-scale="enterprise" data-mult="2.4">
+                  <span class="calc-option-title">Skala Enterprise</span>
+                  <span class="calc-option-meta">Multi-cabang, audit trail, SLA &amp; high availability</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Engagement Model -->
+            <div class="calc-group">
+              <h2 class="calc-group-title" id="lbl-model">3. Model Kerja Sama</h2>
+              <div class="option-grid" id="model-options">
+                <button type="button" class="calc-option selected" data-model="fixed" data-mult="1">
+                  <span class="calc-option-title">Proyek Ruang Lingkup Tetap</span>
+                  <span class="calc-option-meta">Pembayaran per milestone / sprint</span>
+                </button>
+                <button type="button" class="calc-option" data-model="dedicated" data-mult="1.15">
+                  <span class="calc-option-title">Tim Dedicated Bulanan</span>
+                  <span class="calc-option-meta">Retainer bulanan fleksibel</span>
+                </button>
+                <button type="button" class="calc-option" data-model="maintenance" data-mult="0.35">
+                  <span class="calc-option-title">Maintenance &amp; SLA</span>
+                  <span class="calc-option-meta">Pemeliharaan sistem berjalan</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Add-ons -->
+            <div class="calc-group">
+              <h2 class="calc-group-title" id="lbl-addons">4. Modul Tambahan (Opsional)</h2>
+              <div class="option-grid" id="addon-options">
+                <button type="button" class="calc-option" data-addon="Payment Gateway (QRIS/VA)" data-add-min="3" data-add-max="6">
+                  <span class="calc-option-title">Payment Gateway (QRIS / VA)</span>
+                  <span class="calc-option-meta">+ Rp 3-6 jt</span>
+                </button>
+                <button type="button" class="calc-option" data-addon="AI Assistant / Bot WA" data-add-min="5" data-add-max="12">
+                  <span class="calc-option-title">AI Assistant / Bot WhatsApp</span>
+                  <span class="calc-option-meta">+ Rp 5-12 jt</span>
+                </button>
+                <button type="button" class="calc-option" data-addon="Cloud & CI/CD Setup" data-add-min="2" data-add-max="5">
+                  <span class="calc-option-title">Cloud, Docker &amp; Monitoring</span>
+                  <span class="calc-option-meta">+ Rp 2-5 jt</span>
+                </button>
+                <button type="button" class="calc-option" data-addon="Migrasi Data Legacy" data-add-min="4" data-add-max="10">
+                  <span class="calc-option-title">Migrasi Data Sistem Lama</span>
+                  <span class="calc-option-meta">+ Rp 4-10 jt</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Card -->
+          <aside class="card-surface calc-summary" aria-label="Ringkasan estimasi">
+            <span class="eyebrow" style="margin-bottom:0.75rem;" id="sum-badge">Estimasi Awal</span>
+            <div style="font-size:0.86rem;color:var(--muted);" id="sum-range-label">Perkiraan investasi:</div>
+            <div class="calc-price" id="sum-idr">Rp 5 - 18 Juta</div>
+            <div style="font-size:0.88rem;color:var(--muted);margin-bottom:1.1rem;" id="sum-usd">Setara ~ USD 310 - 1,100</div>
+
+            <div class="timezone-list" style="margin-bottom:1.25rem;">
+              <div class="timezone-row">
+                <span style="font-size:0.84rem;color:var(--muted);" id="sum-dur-lbl">Estimasi Durasi</span>
+                <strong id="sum-weeks" style="font-size:0.9rem;">2 - 5 minggu</strong>
+              </div>
+              <div class="timezone-row">
+                <span style="font-size:0.84rem;color:var(--muted);" id="sum-ip-lbl">Source Code</span>
+                <strong style="font-size:0.9rem;">100% Milik Klien</strong>
+              </div>
+            </div>
+
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:1.25rem;" id="sum-note">
+              Angka ini simulasi awal. Biaya final ditentukan setelah sesi discovery gratis sesuai rincian fitur Anda.
+            </div>
+
+            <a id="send-wa-estimate" href="#" class="btn btn-primary" style="width:100%;">
+              Kirim Estimasi ke WhatsApp
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/nexwave.js" defer></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let lang = params.get('lang') === 'en' ? 'en' : 'id';
+
+      const serviceParam = params.get('service');
+      const serviceMap = {
+        web: 'web',
+        mobile: 'mobile',
+        enterprise: 'enterprise',
+        uiux: 'uiux',
+        ai: 'ai',
+        cloud: 'enterprise',
+        consulting: 'web',
+        maintenance: 'web',
+        saas: 'saas',
+        whitelabel: 'saas',
+        billing: 'saas',
+        api: 'enterprise'
+      };
+
+      const serviceBtns = document.querySelectorAll('#service-options .calc-option');
+      const scaleBtns = document.querySelectorAll('#scale-options .calc-option');
+      const modelBtns = document.querySelectorAll('#model-options .calc-option');
+      const addonBtns = document.querySelectorAll('#addon-options .calc-option');
+
+      if (serviceParam && serviceMap[serviceParam]) {
+        const target = serviceMap[serviceParam];
+        serviceBtns.forEach(function (b) {
+          b.classList.toggle('selected', b.dataset.service === target);
+        });
+        if (serviceParam === 'maintenance') {
+          modelBtns.forEach(function (b) {
+            b.classList.toggle('selected', b.dataset.model === 'maintenance');
+          });
+        }
+      }
+
+      function formatUSD(jt) {
+        const usd = Math.round((jt * 1000000) / 16200 / 50) * 50;
+        return usd.toLocaleString('en-US');
+      }
+
+      function calculate() {
+        const svc = document.querySelector('#service-options .calc-option.selected') || serviceBtns[0];
+        const scl = document.querySelector('#scale-options .calc-option.selected') || scaleBtns[0];
+        const mdl = document.querySelector('#model-options .calc-option.selected') || modelBtns[0];
+
+        const baseMin = parseFloat(svc.dataset.min);
+        const baseMax = parseFloat(svc.dataset.max);
+        const scaleMult = parseFloat(scl.dataset.mult);
+        const modelMult = parseFloat(mdl.dataset.mult);
+
+        let addMin = 0;
+        let addMax = 0;
+        const addons = [];
+        addonBtns.forEach(function (b) {
+          if (b.classList.contains('selected')) {
+            addMin += parseFloat(b.dataset.addMin);
+            addMax += parseFloat(b.dataset.addMax);
+            addons.push(b.dataset.addon);
+          }
+        });
+
+        const totalMin = Math.max(3, Math.round(baseMin * scaleMult * modelMult + addMin));
+        const totalMax = Math.max(totalMin + 4, Math.round(baseMax * scaleMult * modelMult + addMax));
+
+        const idrEl = document.getElementById('sum-idr');
+        const usdEl = document.getElementById('sum-usd');
+        const weeksEl = document.getElementById('sum-weeks');
+
+        const suffix = mdl.dataset.model === 'maintenance' || mdl.dataset.model === 'dedicated'
+          ? (lang === 'en' ? ' / month' : ' / bulan')
+          : '';
+
+        idrEl.textContent = 'Rp ' + totalMin + ' - ' + totalMax + (lang === 'en' ? 'M IDR' : ' Juta') + suffix;
+        usdEl.textContent = (lang === 'en' ? 'Approx. USD ' : 'Setara ~ USD ') + formatUSD(totalMin) + ' - ' + formatUSD(totalMax) + suffix;
+        weeksEl.textContent = svc.dataset.weeks + (lang === 'en' ? ' weeks' : ' minggu');
+
+        const svcTitle = svc.querySelector('.calc-option-title').textContent.trim();
+        const sclTitle = scl.querySelector('.calc-option-title').textContent.trim();
+        const mdlTitle = mdl.querySelector('.calc-option-title').textContent.trim();
+        const addonText = addons.length ? addons.join(', ') : (lang === 'en' ? 'None' : 'Tidak ada');
+
+        const msg = lang === 'en'
+          ? 'Hello NexWave Tech, I simulated a project estimate:\n- Service: ' + svcTitle + '\n- Scale: ' + sclTitle + '\n- Model: ' + mdlTitle + '\n- Add-ons: ' + addonText + '\n- Estimate: ' + idrEl.textContent
+          : 'Halo NexWave Tech, saya ingin diskusi hasil simulasi biaya:\n- Layanan: ' + svcTitle + '\n- Skala: ' + sclTitle + '\n- Model: ' + mdlTitle + '\n- Tambahan: ' + addonText + '\n- Estimasi: ' + idrEl.textContent;
+
+        document.getElementById('send-wa-estimate').href = 'https://wa.me/6285624538522?text=' + encodeURIComponent(msg);
+      }
+
+      function applyLang() {
+        const isEn = lang === 'en';
+        document.getElementById('calc-lang-toggle').textContent = isEn ? 'ID' : 'EN';
+        document.getElementById('calc-eyebrow').textContent = isEn ? 'Cost Estimator' : 'Kalkulator Biaya';
+        document.getElementById('calc-title').textContent = isEn
+          ? 'Simulate your project cost and timeline.'
+          : 'Simulasikan estimasi biaya & durasi proyek Anda.';
+        document.getElementById('calc-subtitle').textContent = isEn
+          ? 'Pick your primary service, scope, engagement model, and add-ons for an initial IDR & USD range.'
+          : 'Pilih jenis layanan, skala fitur, model kerja sama, dan modul tambahan untuk melihat estimasi awal dalam IDR & USD.';
+        document.getElementById('lbl-service').textContent = isEn ? '1. Primary Service' : '1. Jenis Layanan Utama';
+        document.getElementById('lbl-scale').textContent = isEn ? '2. Scale & Complexity' : '2. Skala & Kompleksitas';
+        document.getElementById('lbl-model').textContent = isEn ? '3. Engagement Model' : '3. Model Kerja Sama';
+        document.getElementById('lbl-addons').textContent = isEn ? '4. Optional Add-ons' : '4. Modul Tambahan (Opsional)';
+        document.getElementById('sum-badge').textContent = isEn ? 'Initial Estimate' : 'Estimasi Awal';
+        document.getElementById('sum-range-label').textContent = isEn ? 'Estimated investment:' : 'Perkiraan investasi:';
+        document.getElementById('sum-dur-lbl').textContent = isEn ? 'Estimated Timeline' : 'Estimasi Durasi';
+        document.getElementById('sum-ip-lbl').textContent = isEn ? 'Source Code' : 'Source Code';
+        document.getElementById('sum-note').textContent = isEn
+          ? 'This is an initial simulation. Final pricing is confirmed after a free discovery call.'
+          : 'Angka ini simulasi awal. Biaya final ditentukan setelah sesi discovery gratis sesuai rincian fitur Anda.';
+        document.getElementById('send-wa-estimate').textContent = isEn ? 'Send Estimate to WhatsApp' : 'Kirim Estimasi ke WhatsApp';
+        document.getElementById('back-home-btn').textContent = isEn ? 'Back to Home' : 'Kembali ke Beranda';
+        document.getElementById('back-home-btn').href = isEn ? 'en.html' : '/';
+        calculate();
+      }
+
+      function bindSingleSelect(group) {
+        group.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            group.forEach(function (b) { b.classList.remove('selected'); });
+            btn.classList.add('selected');
+            calculate();
+          });
+        });
+      }
+
+      bindSingleSelect(serviceBtns);
+      bindSingleSelect(scaleBtns);
+      bindSingleSelect(modelBtns);
+
+      addonBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.toggle('selected');
+          calculate();
+        });
+      });
+
+      document.getElementById('calc-lang-toggle').addEventListener('click', function () {
+        lang = lang === 'en' ? 'id' : 'en';
+        applyLang();
+      });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
