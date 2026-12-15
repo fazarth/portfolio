@@ -32,11 +32,10 @@
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a href="en.html" class="brand-link" aria-label="NexWave Tech Home">
-        <img src="assets/logo.png" alt="NexWave Tech Logo" class="brand-logo" width="34" height="34">
-        <div>
-          <span style="display:block;line-height:1.1;">NexWave</span>
-          <span class="brand-sub">Technology</span>
-        </div>
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.png" alt="NexWave Tech Logo" class="brand-logo" height="30">
+        </span>
+        <span>NexWave<span class="accent-text">Tech</span></span>
       </a>
 
       <nav class="nav-desktop" aria-label="Main navigation">
@@ -44,7 +43,7 @@
         <a href="#engagement" class="nav-link">Engagement</a>
         <a href="#process" class="nav-link">Process</a>
         <a href="#portfolio" class="nav-link">Portfolio</a>
-        <a href="kalkulator.html?lang=en" class="nav-link">Cost Calculator</a>
+        <a href="kalkulator.html?lang=en" class="nav-link">AI Calculator</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
@@ -53,9 +52,9 @@
         <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle theme">
           <i data-lucide="sun-moon" style="width:18px;height:18px;"></i>
         </button>
-        <a href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-primary header-cta">
-          Free Consultation
-        </a>
+        <button type="button" class="btn btn-primary header-cta" data-open-nexy>
+          Ask Nexy AI
+        </button>
         <button id="menu-toggle" type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">
           <i data-lucide="menu" style="width:20px;height:20px;"></i>
         </button>
@@ -68,11 +67,11 @@
         <a href="#engagement" class="mobile-nav-link">Engagement Models</a>
         <a href="#process" class="mobile-nav-link">How We Work</a>
         <a href="#portfolio" class="mobile-nav-link">Product Portfolio</a>
-        <a href="kalkulator.html?lang=en" class="mobile-nav-link">Cost Estimator</a>
+        <a href="kalkulator.html?lang=en" class="mobile-nav-link">AI Cost Estimator</a>
         <a href="#faq" class="mobile-nav-link">FAQ</a>
-        <a href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:0.5rem;">
-          Consult via WhatsApp
-        </a>
+        <button type="button" class="btn btn-primary" style="margin-top:0.5rem;" data-open-nexy>
+          Estimate Cost with Nexy AI
+        </button>
       </nav>
     </div>
   </header>
@@ -86,16 +85,16 @@
             Custom systems, WMS, and <span class="accent-text">AI automation</span> built for production.
           </h1>
           <p class="lead">
-            NexWave Technology helps businesses across Indonesia and Asia ship web apps, mobile apps, warehouse/manufacturing systems, and SaaS platforms. Built by engineers who operate live SaaS products daily.
+            NexWave Tech helps businesses across Indonesia and Asia ship web apps, mobile apps, warehouse/manufacturing systems, and SaaS platforms. Built by engineers who operate live SaaS products daily.
           </p>
           <div class="hero-ctas">
-            <a href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-cyan">
-              Consult Your Project
+            <button type="button" class="btn btn-sky" data-open-nexy>
+              Estimate with Nexy AI
+              <i data-lucide="bot" style="width:17px;height:17px;"></i>
+            </button>
+            <a href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-outline-dark">
+              Consult on WhatsApp
               <i data-lucide="arrow-up-right" style="width:17px;height:17px;"></i>
-            </a>
-            <a href="kalkulator.html?lang=en" class="btn btn-outline-dark">
-              Estimate Project Cost
-              <i data-lucide="calculator" style="width:17px;height:17px;"></i>
             </a>
           </div>
           <div class="hero-trust">
@@ -108,6 +107,11 @@
         </div>
 
         <aside class="blueprint-panel" aria-label="NexWave system architecture blueprint">
+          <div class="pixel-accent" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </div>
           <div class="blueprint-tabs" role="tablist">
             <button type="button" class="blueprint-tab active" data-bp="ai">AI &amp; Automation</button>
             <button type="button" class="blueprint-tab" data-bp="wms">Enterprise WMS</button>
@@ -194,7 +198,9 @@
 
           <div class="blueprint-foot">
             <span>Production-proven architectures</span>
-            <a href="kalkulator.html?lang=en" style="color:var(--brand-cyan);font-weight:600;">Cost simulator &rarr;</a>
+            <button type="button" class="nexy-link-btn" style="color:var(--brand-sky);" data-open-nexy>
+              Ask Nexy AI for estimate &rarr;
+            </button>
           </div>
         </aside>
       </div>
@@ -209,19 +215,19 @@
     <section class="band-white section" style="padding-block:3.25rem;" aria-label="Engineering principles">
       <div class="container">
         <div class="principles-grid">
-          <div class="principle-card">
+          <div class="principle-card reveal" style="--delay:0ms;">
             <h2 class="principle-title">100% Source Code Ownership</h2>
             <p style="font-size:0.88rem;color:var(--muted);margin:0;">
               Repositories, database schemas, and technical documentation are handed over in full with zero vendor lock-in.
             </p>
           </div>
-          <div class="principle-card" style="border-left-color:var(--brand-cyan-ink);">
+          <div class="principle-card reveal" style="--delay:80ms;border-left-color:var(--brand-sky-ink);">
             <h2 class="principle-title">Tested on Our Own Products</h2>
             <p style="font-size:0.88rem;color:var(--muted);margin:0;">
               We build and operate live WMS, LMS, POS, and AI SaaS platforms daily using the same engineering standards.
             </p>
           </div>
-          <div class="principle-card">
+          <div class="principle-card reveal" style="--delay:160ms;">
             <h2 class="principle-title">Direct Engineer Access</h2>
             <p style="font-size:0.88rem;color:var(--muted);margin:0;">
               Discuss technical specs and sprint demos directly with the engineers building your product.
@@ -233,32 +239,32 @@
 
     <section id="services" class="band-dark section">
       <div class="container">
-        <div class="section-head-split">
+        <div class="section-head-split reveal">
           <div>
             <span class="eyebrow">12 Engineering Services</span>
             <h2 class="h2-section">From custom enterprise software to multi-tenant SaaS.</h2>
             <p class="lead">
-              Filter by category below to explore our Software House and SaaS Engineering capabilities.
+              Click any service below to ask our AI consultant (Nexy) for an indicative budget and timeline.
             </p>
           </div>
           <div>
-            <a href="kalkulator.html?lang=en" class="btn btn-cyan">Estimate Project Cost</a>
+            <button type="button" class="btn btn-sky" data-open-nexy>Ask Nexy AI for Estimate</button>
           </div>
         </div>
 
-        <div class="service-flagship">
+        <div class="service-flagship reveal">
           <div>
-            <div style="font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--brand-cyan);margin-bottom:0.3rem;">
+            <div style="font-size:0.74rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--brand-sky);margin-bottom:0.3rem;">
               Flagship Capability
             </div>
             <h3 class="h3-title" style="color:#ffffff;">Custom Enterprise (WMS / ERP) &amp; AI Automation</h3>
-            <p style="font-size:0.9rem;color:#c2d4ea;margin:0;max-width:60ch;">
+            <p style="font-size:0.9rem;color:#c2d6ee;margin:0;max-width:60ch;">
               FEFO warehouse workflows, manufacturing execution, approval portals, and AI agents wired directly to your business databases.
             </p>
           </div>
-          <a href="kalkulator.html?lang=en&service=enterprise" class="btn btn-outline-dark" style="flex-shrink:0;">
-            Simulate Scope &rarr;
-          </a>
+          <button type="button" class="btn btn-outline-dark" style="flex-shrink:0;" data-open-nexy data-nexy-prompt="I want an estimate for Custom Enterprise WMS/ERP or AI Automation.">
+            Consult with Nexy &rarr;
+          </button>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter service category">
@@ -268,7 +274,7 @@
         </div>
 
         <div class="service-grid-all">
-          <a href="kalkulator.html?lang=en&service=web" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="How much does a Web App or Company Portal cost?">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="globe" style="width:17px;height:17px;"></i></span>
@@ -279,7 +285,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=mobile" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="What is the estimate for a Mobile App (Flutter / PWA)?">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="smartphone" style="width:17px;height:17px;"></i></span>
@@ -290,7 +296,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=enterprise" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="I need an Enterprise Software system like FEFO WMS or ERP.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="building-2" style="width:17px;height:17px;"></i></span>
@@ -301,7 +307,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=uiux" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="I need UI/UX and Product Design for a web or mobile app.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="layout-template" style="width:17px;height:17px;"></i></span>
@@ -312,7 +318,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=ai" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="I want to build an AI Chatbot or AI Agent automation workflow.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="bot" style="width:17px;height:17px;"></i></span>
@@ -323,7 +329,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=cloud" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="I need Cloud & DevOps setup with Docker, CI/CD, and monitoring.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="server" style="width:17px;height:17px;"></i></span>
@@ -334,7 +340,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=consulting" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="I need IT Consulting and architecture audit for an existing system.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="compass" style="width:17px;height:17px;"></i></span>
@@ -345,7 +351,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=maintenance" class="service-card-dark" data-pillar="software-house">
+          <a href="#" class="service-card-dark reveal" data-pillar="software-house" data-open-nexy data-nexy-prompt="What does monthly Maintenance & Support SLA cost?">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="shield-check" style="width:17px;height:17px;"></i></span>
@@ -356,7 +362,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=saas" class="service-card-dark" data-pillar="saas">
+          <a href="#" class="service-card-dark reveal" data-pillar="saas" data-open-nexy data-nexy-prompt="I want to build a multi-tenant SaaS MVP.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="layers" style="width:17px;height:17px;"></i></span>
@@ -367,7 +373,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=whitelabel" class="service-card-dark" data-pillar="saas">
+          <a href="#" class="service-card-dark reveal" data-pillar="saas" data-open-nexy data-nexy-prompt="I need a White-label SaaS platform with custom domains.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="copy-check" style="width:17px;height:17px;"></i></span>
@@ -378,7 +384,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=billing" class="service-card-dark" data-pillar="saas">
+          <a href="#" class="service-card-dark reveal" data-pillar="saas" data-open-nexy data-nexy-prompt="I need Subscription & Billing payment gateway integration.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="credit-card" style="width:17px;height:17px;"></i></span>
@@ -389,7 +395,7 @@
             </div>
           </a>
 
-          <a href="kalkulator.html?lang=en&service=api" class="service-card-dark" data-pillar="saas">
+          <a href="#" class="service-card-dark reveal" data-pillar="saas" data-open-nexy data-nexy-prompt="I need public REST API and ERP/POS integration.">
             <div>
               <div class="service-card-top">
                 <span class="service-icon"><i data-lucide="plug-zap" style="width:17px;height:17px;"></i></span>
@@ -406,7 +412,7 @@
     <section id="engagement" class="band-surface section">
       <div class="container">
         <div class="grid-2" style="align-items:center;margin-bottom:3rem;">
-          <div>
+          <div class="reveal">
             <span class="eyebrow">Coverage &amp; Collaboration</span>
             <h2 class="h2-section">Based in Jakarta, working across Asia.</h2>
             <p class="lead">
@@ -422,7 +428,7 @@
             </div>
           </div>
 
-          <div class="card-surface">
+          <div class="card-surface reveal" style="--delay:80ms;">
             <h3 class="h3-title" style="margin-bottom:1rem;">Timezone overlap with Jakarta</h3>
             <div class="timezone-list">
               <div class="timezone-row">
@@ -450,16 +456,16 @@
           </div>
         </div>
 
-        <div class="section-head-split" style="margin-bottom:1.5rem;">
+        <div class="section-head-split reveal" style="margin-bottom:1.5rem;">
           <div>
             <h3 class="h3-title" style="font-size:1.5rem;">Three ways to work together</h3>
             <p class="lead" style="font-size:0.95rem;">Pick the engagement model that fits your product stage.</p>
           </div>
-          <a href="kalkulator.html?lang=en" class="product-link" style="margin-top:0;">Open cost calculator &rarr;</a>
+          <a href="kalkulator.html?lang=en" class="product-link" style="margin-top:0;">Open AI cost calculator &rarr;</a>
         </div>
 
         <div class="grid-3">
-          <div class="card-surface">
+          <div class="card-surface reveal" style="--delay:0ms;">
             <h4 class="h3-title">1. Fixed-Scope Project</h4>
             <p style="font-size:0.9rem;color:var(--muted);margin:0;">
               Best when requirements are clear upfront. Discovery, fixed budget estimate, and two-week sprints through launch.
@@ -468,7 +474,7 @@
               <span class="tag-pill">Best for MVPs &amp; internal tools</span>
             </div>
           </div>
-          <div class="card-surface">
+          <div class="card-surface reveal" style="--delay:80ms;">
             <h4 class="h3-title">2. Dedicated Monthly Team</h4>
             <p style="font-size:0.9rem;color:var(--muted);margin:0;">
               Engineers embedded in your workflow, following your product roadmap and sprint cadence on a monthly retainer.
@@ -477,7 +483,7 @@
               <span class="tag-pill">Best for growing SaaS products</span>
             </div>
           </div>
-          <div class="card-surface">
+          <div class="card-surface reveal" style="--delay:160ms;">
             <h4 class="h3-title">3. Maintenance &amp; SLA</h4>
             <p style="font-size:0.9rem;color:var(--muted);margin:0;">
               Ongoing care for live production systems: bug fixes, security patches, uptime monitoring, and scheduled backups.
@@ -492,41 +498,43 @@
 
     <section id="process" class="band-white section">
       <div class="container">
-        <span class="eyebrow">How We Work</span>
-        <h2 class="h2-section">Transparent delivery, from idea to production.</h2>
-        <p class="lead">
-          Two-week sprints, regular demos, and direct access to repositories and staging environments.
-        </p>
+        <div class="reveal">
+          <span class="eyebrow">How We Work</span>
+          <h2 class="h2-section">Transparent delivery, from idea to production.</h2>
+          <p class="lead">
+            Two-week sprints, regular demos, and direct access to repositories and staging environments.
+          </p>
+        </div>
 
         <div class="process-grid">
-          <div class="process-step">
+          <div class="process-step reveal" style="--delay:0ms;">
             <div class="process-num">01 DISCOVERY</div>
             <h3 class="h3-title" style="font-size:1.02rem;">Workshop &amp; Scope</h3>
             <p style="font-size:0.85rem;color:var(--muted);margin:0;">Align on business workflows, user needs, and prioritized deliverables.</p>
           </div>
-          <div class="process-step">
+          <div class="process-step reveal" style="--delay:60ms;">
             <div class="process-num">02 DESIGN</div>
             <h3 class="h3-title" style="font-size:1.02rem;">Architecture &amp; UI/UX</h3>
             <p style="font-size:0.85rem;color:var(--muted);margin:0;">Database schema, API contracts, wireframes, and interactive UI prototypes.</p>
           </div>
-          <div class="process-step">
+          <div class="process-step reveal" style="--delay:120ms;">
             <div class="process-num">03 BUILD</div>
             <h3 class="h3-title" style="font-size:1.02rem;">2-Week Sprints</h3>
             <p style="font-size:0.85rem;color:var(--muted);margin:0;">Iterative builds with live staging links you can test after every sprint.</p>
           </div>
-          <div class="process-step">
+          <div class="process-step reveal" style="--delay:180ms;">
             <div class="process-num">04 LAUNCH</div>
             <h3 class="h3-title" style="font-size:1.02rem;">QA &amp; Deployment</h3>
             <p style="font-size:0.85rem;color:var(--muted);margin:0;">End-to-end testing, data migration, production setup, and team handover.</p>
           </div>
-          <div class="process-step">
+          <div class="process-step reveal" style="--delay:240ms;">
             <div class="process-num">05 SCALE</div>
             <h3 class="h3-title" style="font-size:1.02rem;">Monitoring &amp; Growth</h3>
             <p style="font-size:0.85rem;color:var(--muted);margin:0;">Performance tracking, SLA support, and continuous feature iteration.</p>
           </div>
         </div>
 
-        <div class="stack-box">
+        <div class="stack-box reveal">
           <h3 class="h3-title" style="font-size:1.05rem;">Core technologies we ship with</h3>
           <div class="stack-pills">
             <span class="stack-pill">Next.js</span>
@@ -552,7 +560,7 @@
 
     <section id="portfolio" class="band-surface section">
       <div class="container">
-        <div class="section-head-split">
+        <div class="section-head-split reveal">
           <div>
             <span class="eyebrow">Product Portfolio</span>
             <h2 class="h2-section">We build our own products. And run them in production.</h2>
@@ -560,12 +568,12 @@
               These systems are designed, built, and operated by the same engineering team behind your project.
             </p>
           </div>
-          <a href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20would%20like%20a%20product%20demo." target="_blank" rel="noopener" class="btn btn-outline">
-            Request Live Demo
-          </a>
+          <button type="button" class="btn btn-outline" data-open-nexy data-nexy-prompt="I would like to see a demo of NexWave products.">
+            Ask Nexy for Demo
+          </button>
         </div>
 
-        <article class="portfolio-spotlight">
+        <article class="portfolio-spotlight reveal">
           <div>
             <div class="product-top" style="justify-content:flex-start;gap:0.75rem;">
               <span class="badge-status badge-live">Live &middot; Flagship</span>
@@ -591,7 +599,7 @@
         </article>
 
         <div class="product-grid">
-          <article class="product-card">
+          <article class="product-card reveal" style="--delay:0ms;">
             <div>
               <div class="product-top">
                 <span class="badge-status badge-ready">Ready</span>
@@ -612,7 +620,7 @@
             </a>
           </article>
 
-          <article class="product-card">
+          <article class="product-card reveal" style="--delay:60ms;">
             <div>
               <div class="product-top">
                 <span class="badge-status badge-ready">Ready</span>
@@ -633,7 +641,7 @@
             </a>
           </article>
 
-          <article class="product-card">
+          <article class="product-card reveal" style="--delay:120ms;">
             <div>
               <div class="product-top">
                 <span class="badge-status badge-ready">Ready</span>
@@ -654,7 +662,7 @@
             </a>
           </article>
 
-          <article class="product-card">
+          <article class="product-card reveal" style="--delay:0ms;">
             <div>
               <div class="product-top">
                 <span class="badge-status badge-ready">Ready</span>
@@ -675,7 +683,7 @@
             </a>
           </article>
 
-          <article class="product-card">
+          <article class="product-card reveal" style="--delay:60ms;">
             <div>
               <div class="product-top">
                 <span class="badge-status badge-live">Live</span>
@@ -696,7 +704,7 @@
             </a>
           </article>
 
-          <article class="product-card">
+          <article class="product-card reveal" style="--delay:120ms;">
             <div>
               <div class="product-top">
                 <span class="badge-status badge-live">Live</span>
@@ -721,11 +729,11 @@
     </section>
 
     <section id="faq" class="band-white section">
-      <div class="container" style="max-width:860px;">
+      <div class="container reveal" style="max-width:860px;">
         <span class="eyebrow">FAQ</span>
         <h2 class="h2-section">Frequently asked questions</h2>
         <p class="lead">
-          Need more details? Message us directly on WhatsApp at <a href="https://wa.me/6285624538522" target="_blank" rel="noopener" class="accent-text" style="font-weight:600;">+62 856-2453-8522</a>.
+          Need more details? Ask Nexy AI or message us on WhatsApp at <a href="https://wa.me/6285624538522" target="_blank" rel="noopener" class="accent-text" style="font-weight:600;">+62 856-2453-8522</a>.
         </p>
 
         <div class="faq-list">
@@ -751,11 +759,11 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>How long does a typical project take?</span>
+              <span>How do I get a cost and timeline estimate?</span>
               <i data-lucide="chevron-down" class="faq-icon" style="width:18px;height:18px;"></i>
             </button>
             <div class="faq-panel">
-              Websites and MVPs usually ship in 4 to 8 weeks, while enterprise platforms such as WMS or ERP modules take 2 to 4 months. You can simulate timelines and ranges in our Cost Calculator.
+              Chat directly with Nexy, our AI consultant on this site, and describe your project goals. Nexy returns an indicative budget range, timeline, and recommended tech stack right away.
             </div>
           </div>
 
@@ -774,19 +782,19 @@
 
     <section class="band-surface section" style="padding-block:3rem;">
       <div class="container">
-        <div class="band-dark cta-banner">
+        <div class="band-dark cta-banner reveal">
           <div>
             <h2 class="h2-section" style="margin-bottom:0.5rem;">Ready to build your product or internal system?</h2>
             <p class="lead" style="font-size:0.98rem;">
-              Share your requirements. Our team responds with architecture recommendations, timeline, and a clear estimate.
+              Chat with Nexy AI for an instant estimate, or reach our engineers directly on WhatsApp.
             </p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.75rem;flex-shrink:0;">
-            <a href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20would%20like%20to%20consult%20on%20a%20project." target="_blank" rel="noopener" class="btn btn-cyan">
+            <button type="button" class="btn btn-sky" data-open-nexy>
+              Ask Nexy AI
+            </button>
+            <a href="https://wa.me/6285624538522?text=Hello%20NexWave%20Tech%2C%20I%20would%20like%20to%20consult%20on%20a%20project." target="_blank" rel="noopener" class="btn btn-outline-dark">
               Chat on WhatsApp
-            </a>
-            <a href="kalkulator.html?lang=en" class="btn btn-outline-dark">
-              Cost Calculator
             </a>
           </div>
         </div>
@@ -799,17 +807,16 @@
       <div class="footer-top">
         <div>
           <a href="en.html" class="brand-link" style="color:#ffffff;margin-bottom:0.85rem;">
-            <img src="assets/logo.png" alt="NexWave Tech Logo" class="brand-logo" width="34" height="34">
-            <div>
-              <span style="display:block;line-height:1.1;">NexWave</span>
-              <span class="brand-sub" style="color:#56dfd7;">Technology</span>
-            </div>
+            <span class="brand-logo-wrap">
+              <img src="assets/logo.png" alt="NexWave Tech Logo" class="brand-logo" height="30">
+            </span>
+            <span>NexWave<span class="accent-text">Tech</span></span>
           </a>
           <p style="font-size:0.88rem;line-height:1.6;max-width:34ch;margin:0 0 1rem;">
             Software house and SaaS engineering team in Jakarta, building web apps, mobile apps, enterprise WMS/ERP, and AI automation.
           </p>
           <p style="font-size:0.85rem;margin:0;">
-            WhatsApp: <a href="https://wa.me/6285624538522" target="_blank" rel="noopener" style="color:#56dfd7;font-weight:600;">+62 856-2453-8522</a>
+            WhatsApp: <a href="https://wa.me/6285624538522" target="_blank" rel="noopener" style="color:#00b4ff;font-weight:600;">+62 856-2453-8522</a>
           </p>
         </div>
 
@@ -821,7 +828,7 @@
             <li><a href="#services">Enterprise WMS &amp; ERP</a></li>
             <li><a href="#services">AI &amp; Automation</a></li>
             <li><a href="#services">SaaS Engineering</a></li>
-            <li><a href="kalkulator.html?lang=en">Cost Calculator</a></li>
+            <li><a href="kalkulator.html?lang=en">AI Cost Calculator</a></li>
           </ul>
         </div>
 
@@ -850,9 +857,9 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 NexWave Technology. All rights reserved.</span>
+        <span>&copy; 2026 NexWave Tech. All rights reserved.</span>
         <div style="display:flex;gap:1.25rem;">
-          <a href="kalkulator.html?lang=en">Cost Estimator</a>
+          <a href="kalkulator.html?lang=en">AI Calculator</a>
           <a href="status.html">Status</a>
           <a href="sitemap.xml">Sitemap</a>
         </div>
@@ -860,6 +867,82 @@
     </div>
   </footer>
 
+  <button type="button" class="nexy-fab" data-open-nexy aria-label="Open Nexy AI Consultant chat">
+    <i data-lucide="bot" style="width:18px;height:18px;"></i>
+    <span>Ask Nexy AI</span>
+  </button>
+
+  <div id="aiQuoteModal" class="quote-modal-backdrop" data-quote-api="https://quote.nexwave-tech.my.id" role="dialog" aria-modal="true" aria-labelledby="aiQuoteTitle" aria-hidden="true">
+    <div class="quote-modal">
+      <div class="quote-modal-header">
+        <div class="quote-modal-title">
+          <span class="quote-icon"><i data-lucide="bot" style="width:22px;height:22px;"></i></span>
+          <div>
+            <h3 id="aiQuoteTitle">Nexy &middot; AI Consultant &amp; Cost Estimator</h3>
+            <p>Ask about services, tech stack, or describe your project for an indicative budget and timeline.</p>
+          </div>
+        </div>
+        <button id="closeAiQuoteBtn" class="quote-close-btn" type="button" aria-label="Close Nexy AI dialog">&times;</button>
+      </div>
+
+      <div class="quote-modal-body">
+        <div id="nexyChatThread" class="nexy-chat-thread" aria-live="polite"></div>
+        <div id="nexyQuickReplies" class="nexy-quick-replies"></div>
+
+        <form id="aiQuoteForm" class="quote-form">
+          <div class="nexy-input-row">
+            <textarea id="quotePrompt" class="form-input" rows="2" placeholder="Ask about chatbots, WMS/ERP, timeline, or describe your project..." required></textarea>
+            <button type="submit" class="btn btn-primary" id="calcSubmitBtn">Send</button>
+          </div>
+          <div class="nexy-toolbar">
+            <button type="button" id="toggleLeadBoxBtn" class="nexy-link-btn">Leave contact for follow-up</button>
+            <button type="button" id="resetNexyChatBtn" class="nexy-link-btn">New chat</button>
+          </div>
+        </form>
+
+        <div id="quoteResultBox" class="nexy-estimate-card" style="display:none;">
+          <div class="result-badge">Project Estimate</div>
+          <h4 id="resTitle" class="res-title">Estimated Solution</h4>
+          <p id="resPriceNote" class="res-note"></p>
+          <div class="res-grid">
+            <div class="res-item">
+              <span class="res-label">Indicative Budget</span>
+              <span id="resPrice" class="res-val">-</span>
+            </div>
+            <div class="res-item">
+              <span class="res-label">Estimated Timeline</span>
+              <span id="resTime" class="res-val">-</span>
+            </div>
+          </div>
+          <div class="res-item" style="margin-bottom:0.85rem;">
+            <span class="res-label">Recommended Tech Stack</span>
+            <span id="resStack" class="res-val">-</span>
+          </div>
+          <div>
+            <span class="res-label">Key Scope &amp; Features:</span>
+            <ul id="resFeatures" class="res-features"></ul>
+          </div>
+        </div>
+
+        <div id="nexyLeadBox" class="nexy-lead-box" style="display:none;">
+          <h5>Send Summary to NexWave Team</h5>
+          <p>Leave your WhatsApp or email so our engineers can follow up with a detailed proposal.</p>
+          <div class="nexy-lead-grid">
+            <input id="leadNameInput" type="text" class="form-input" placeholder="Your name">
+            <input id="leadWaInput" type="text" class="form-input" placeholder="WhatsApp number (e.g. +62812...)">
+          </div>
+          <input id="leadEmailInput" type="email" class="form-input" placeholder="Email (optional)" style="margin-bottom:0.75rem;">
+          <div class="nexy-lead-actions">
+            <button type="button" id="submitLeadBtn" class="btn btn-primary">Send to Team</button>
+            <button type="button" id="sendWaQuoteBtn" class="btn btn-sky">Continue on WhatsApp</button>
+          </div>
+          <div id="nexyLeadStatus" class="nexy-lead-status" style="display:none;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="js/nexwave.js" defer></script>
+  <script src="js/nexy.js" defer></script>
 </body>
 </html>
