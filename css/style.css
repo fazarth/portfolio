@@ -337,17 +337,14 @@ ul, ol { list-style: none; }
 .step-deliverable strong { display: block; color: var(--secondary); font-weight: 700; margin-bottom: 2px; }
 
 /* ========== Pricing ========== */
-.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.price-card {
-    display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border);
-    border-radius: 20px; padding: 26px 24px; box-shadow: var(--shadow-sm);
+.pricing-panel {
+    max-width: 760px; margin: 0 auto; text-align: center; background: #fff;
+    border: 1px solid var(--border); border-radius: 24px; padding: 40px 36px;
+    box-shadow: var(--shadow-sm);
 }
-.price-card h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; margin-bottom: 12px; }
-.price-amount { font-size: 1.45rem; font-weight: 800; color: var(--primary); letter-spacing: -0.03em; line-height: 1.2; }
-.price-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin: 6px 0 12px; }
-.price-desc { color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; margin-bottom: 12px; }
-.price-note { margin-top: auto; font-size: 0.76rem; color: var(--text-muted); padding-top: 10px; border-top: 1px dashed var(--border); }
-.pricing-foot { text-align: center; color: var(--text-muted); font-size: 0.83rem; margin-top: 22px; }
+.pricing-panel .badge { margin-bottom: 14px; }
+.pricing-panel h2 { margin-bottom: 12px; }
+.pricing-panel p { color: var(--text-muted); font-size: 1rem; line-height: 1.75; max-width: 600px; margin: 0 auto; }
 .pricing-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
 /* ========== Why / About ========== */
@@ -641,7 +638,6 @@ dialog.nexy-dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
     .hero-visual { max-width: 620px; width: 100%; margin: 0 auto; }
     .showcase-grid { grid-template-columns: 1fr; }
     .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .why-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; gap: 32px; }
     .detail-columns { grid-template-columns: 1fr; }
@@ -692,7 +688,8 @@ dialog.nexy-dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
     .products-grid { grid-template-columns: 1fr; }
     .services-grid { grid-template-columns: 1fr; }
     .process-grid { grid-template-columns: 1fr; }
-    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-panel { padding: 28px 20px; }
+    .pricing-actions .btn { flex: 1 1 100%; }
     .filter-bar { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px 20px; padding: 0 18px 6px; scrollbar-width: none; }
     .filter-bar::-webkit-scrollbar { display: none; }
     .filter-tab { flex: 0 0 auto; }

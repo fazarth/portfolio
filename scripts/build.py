@@ -138,6 +138,9 @@ TECH_GROUPS = [
         [
             ("OpenAI", "openai.svg"),
             ("Anthropic", "anthropic.svg"),
+            ("Hermes", "hermes.png"),
+            ("Antigravity", "antigravity.svg"),
+            ("T3 Code", "t3code.svg"),
             ("Power Automate", "powerautomate.svg"),
             ("Power Apps", "powerapps.svg"),
             ("SharePoint", "microsoftsharepoint.svg"),
@@ -635,31 +638,17 @@ def home_process(lang):
 
 def home_pricing(lang):
     p = HOME[lang]["pricing"]
-    home_href = HOME_PATH[lang]
-    cards = []
-    for title, amount, meta, desc, note in p["cards"]:
-        cards.append(
-            '<article class="price-card">'
-            f"<h3>{esc(title)}</h3>"
-            f'<div class="price-amount">{esc(amount)}</div>'
-            f'<div class="price-meta">{svg_icon("clock")}{esc(meta)}</div>'
-            f'<p class="price-desc">{esc(desc)}</p>'
-            f'<p class="price-note">{esc(note)}</p>'
-            "</article>"
-        )
+    wa_href = wa_link(COMMON[lang]["wa_default_msg"])
     return f'''<section class="section section-soft" id="pricing" aria-labelledby="pricingTitle">
         <div class="container">
-            <div class="section-header">
+            <div class="pricing-panel">
                 <span class="badge">{esc(p["badge"])}</span>
                 <h2 id="pricingTitle">{esc(p["title"])}</h2>
-                <p>{esc(p["lead"])}</p>
-            </div>
-            <div class="pricing-grid">{"".join(cards)}</div>
-            <p class="pricing-foot">{esc(p["addons"])}</p>
-            <p class="pricing-foot">{esc(p["foot"])}</p>
-            <div class="pricing-actions">
-                <button class="btn btn-primary" type="button" data-open-nexy aria-haspopup="dialog">{svg_icon("sparkles")}{esc(p["ask_nexy"])}</button>
-                <a class="btn btn-outline" href="{home_href}#contact">{esc(p["request_quote"])}{svg_icon("arrowRight")}</a>
+                <p>{esc(p["text"])}</p>
+                <div class="pricing-actions">
+                    <button class="btn btn-primary" type="button" data-open-nexy aria-haspopup="dialog">{svg_icon("sparkles")}{esc(p["ask_nexy"])}</button>
+                    <a class="btn btn-wa" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{svg_icon("message")}{esc(p["chat_wa"])}</a>
+                </div>
             </div>
         </div>
     </section>'''

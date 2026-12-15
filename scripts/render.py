@@ -225,7 +225,6 @@ def footer(lang):
     company_links = (
         f'<li><a href="{home_href}#about">{esc(c["footer_about"])}</a></li>'
         f'<li><a href="{home_href}#process">{esc(c["footer_process"])}</a></li>'
-        f'<li><a href="{home_href}#pricing">{esc(c["footer_pricing"])}</a></li>'
         f'<li><a href="{home_href}#faq">{esc(c["footer_faq"])}</a></li>'
         f'<li><a href="{home_href}#contact">{esc(c["footer_contact"])}</a></li>'
         f'<li><a href="/status">{esc(c["footer_status"])}</a></li>'
