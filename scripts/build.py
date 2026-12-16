@@ -11,7 +11,7 @@ SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
-from content_home import COMMON, EMAIL, HOME, NAV, NEYY, WA_NUMBER  # noqa: E402
+from content_home import COMMON, EMAIL, HOME, NAV, NEYY  # noqa: E402
 from content_services import SERVICES, SERVICE_SLUGS  # noqa: E402
 from content_cases import CASES  # noqa: E402
 from content_legal import LEGAL  # noqa: E402
@@ -25,7 +25,7 @@ from render import (  # noqa: E402
     esc,
     page,
     svg_icon,
-    wa_link,
+    wa_attrs,
 )
 
 HOME_PATH = {"en": "/", "id": "/landing-id"}
@@ -301,7 +301,6 @@ def org_ld():
             "@type": "ContactPoint",
             "contactType": "sales",
             "email": EMAIL,
-            "telephone": "+62-856-2453-8522",
             "availableLanguage": ["English", "Indonesian"],
         },
     }
@@ -462,15 +461,16 @@ def render_product_grid(products, lang):
             "buttonText", ""
         )
         raw_link = str(p.get("link") or "")
+        is_wa = False
         if raw_link.startswith("action:wa_product"):
-            href = wa_link(PRODUCT_STR[lang]["wa_demo"].format(title=title_raw))
-            external = True
+            link_attrs = wa_attrs(PRODUCT_STR[lang]["wa_demo"].format(title=title_raw))
+            is_wa = True
         elif raw_link.startswith("action:wa"):
-            href = wa_link(PRODUCT_STR[lang]["wa_custom"])
-            external = True
+            link_attrs = wa_attrs(PRODUCT_STR[lang]["wa_custom"])
+            is_wa = True
         else:
             href = raw_link if raw_link and raw_link != "#" else "#"
-            external = True
+            link_attrs = f'href="{esc(href)}" target="_blank" rel="noopener noreferrer"'
         is_request = str(p.get("badge", "")).lower() == "request"
         ribbon = ""
         if p.get("featured"):
@@ -480,7 +480,6 @@ def render_product_grid(products, lang):
         )
         icon_name = PRODUCT_ICON.get(p.get("icon"), "layers")
         btn_class = "btn-outline" if is_request else "btn-primary"
-        attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
         parts.append(
             '<article class="product-card">'
             '<div class="product-card-top">'
@@ -490,7 +489,7 @@ def render_product_grid(products, lang):
             f"<h3>{title}</h3>"
             f'<div class="p-content-wrap"><p class="p-desc">{desc}</p><ul class="product-features">{features_html}</ul></div>'
             f"{ribbon}"
-            f'<a href="{esc(href)}" class="btn {btn_class}"{attrs}>{esc(button)}</a>'
+            f'<a {link_attrs} class="btn {btn_class}">{esc(button)}</a>'
             "</article>"
         )
     return "\n".join(parts)
@@ -542,7 +541,6 @@ def home_products(lang, products):
             f'<button class="filter-tab{active}" type="button" data-category="{esc(cat)}" aria-pressed="{pressed}">{esc(label)}</button>'
         )
     home_href = HOME_PATH[lang]
-    wa_href = wa_link(PRODUCT_STR[lang]["wa_custom"])
     return f'''<section class="section" id="products" aria-labelledby="productsTitle">
         <div class="container">
             <div class="section-header">
@@ -565,7 +563,7 @@ def home_products(lang, products):
             <div class="products-grid" id="productsGrid">
 {render_product_grid(products, lang)}
             </div>
-            <p class="products-foot">{esc(p["more_note"])} <a class="text-link" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{esc(p["more_cta"])}{svg_icon("arrowRight")}</a></p>
+            <p class="products-foot">{esc(p["more_note"])} <a class="text-link" {wa_attrs(PRODUCT_STR[lang]["wa_custom"])}>{esc(p["more_cta"])}{svg_icon("arrowRight")}</a></p>
         </div>
     </section>'''
 
@@ -638,7 +636,6 @@ def home_process(lang):
 
 def home_pricing(lang):
     p = HOME[lang]["pricing"]
-    wa_href = wa_link(COMMON[lang]["wa_default_msg"])
     return f'''<section class="section section-soft" id="pricing" aria-labelledby="pricingTitle">
         <div class="container">
             <div class="pricing-panel">
@@ -647,7 +644,7 @@ def home_pricing(lang):
                 <p>{esc(p["text"])}</p>
                 <div class="pricing-actions">
                     <button class="btn btn-primary" type="button" data-open-nexy aria-haspopup="dialog">{svg_icon("sparkles")}{esc(p["ask_nexy"])}</button>
-                    <a class="btn btn-wa" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{svg_icon("message")}{esc(p["chat_wa"])}</a>
+                    <a class="btn btn-wa" {wa_attrs(COMMON[lang]["wa_default_msg"])}>{svg_icon("message")}{esc(p["chat_wa"])}</a>
                 </div>
             </div>
         </div>
@@ -711,7 +708,7 @@ def home_faq(lang):
 def home_contact(lang):
     c = HOME[lang]["contact"]
     common = COMMON[lang]
-    wa_href = wa_link(common["wa_default_msg"])
+    wa_label = "WhatsApp · Direct chat" if lang == "en" else "WhatsApp · Chat langsung"
     return f'''<section class="section" id="contact" aria-labelledby="contactTitle">
         <div class="container contact-grid">
             <div class="contact-info">
@@ -719,12 +716,12 @@ def home_contact(lang):
                 <h2 id="contactTitle">{esc(c["title"])}</h2>
                 <p>{esc(c["lead"])}</p>
                 <div class="contact-actions">
-                    <a class="btn btn-wa" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{svg_icon("message")}{esc(common["wa_consult"])}</a>
+                    <a class="btn btn-wa" {wa_attrs(common["wa_default_msg"])}>{svg_icon("message")}{esc(common["wa_consult"])}</a>
                     <button class="btn btn-outline" type="button" data-open-nexy aria-haspopup="dialog">{svg_icon("sparkles")}{esc(c["nexy_btn"])}</button>
                 </div>
                 <ul class="contact-methods">
                     <li>{svg_icon("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></li>
-                    <li>{svg_icon("message")}<a href="{esc(wa_link(common["wa_default_msg"]))}" target="_blank" rel="noopener noreferrer">+62 856-2453-8522</a></li>
+                    <li>{svg_icon("message")}<a {wa_attrs(common["wa_default_msg"])}>{esc(wa_label)}</a></li>
                     <li>{svg_icon("mapPin")}<span>{esc(c["location_value"])}</span></li>
                 </ul>
             </div>
@@ -828,7 +825,6 @@ def build_service(lang, slug):
     path = f"/{SERVICE_PREFIX[lang]}/{slug}"
     en_path = f"/services/{slug}"
     id_path = f"/layanan/{slug}"
-    wa_href = wa_link(COMMON[lang]["wa_demo_msg"])
 
     included = "".join(
         f'<div class="included-item">{svg_icon("check")}<div><h3>{esc(title)}</h3><p>{esc(desc)}</p></div></div>'
@@ -858,7 +854,7 @@ def build_service(lang, slug):
             <p class="page-lead">{esc(svc["lead"])}</p>
             <div class="page-actions">
                 <a class="btn btn-primary" href="{home_href}#contact">{esc(CTA[lang]["start"])}{svg_icon("arrowRight")}</a>
-                <a class="btn btn-wa" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{svg_icon("message")}{esc(COMMON[lang]["wa_consult"])}</a>
+                <a class="btn btn-wa" {wa_attrs(COMMON[lang]["wa_demo_msg"])}>{svg_icon("message")}{esc(COMMON[lang]["wa_consult"])}</a>
             </div>
         </div>
     </section>
@@ -1140,7 +1136,6 @@ def build_status():
         f"<li>{svg_icon('check')}<span><strong>{esc(title)}</strong><br>{esc(desc)}</span></li>"
         for title, desc in s["items"]
     )
-    wa_href = wa_link(s["wa_msg"])
     body = f'''<section class="error-page">
         <div class="container">
             <span class="badge badge-request">{esc(s["badge"])}</span>
@@ -1155,7 +1150,7 @@ def build_status():
                 <p class="panel-note">{esc(s["note"])}</p>
             </div>
             <div class="error-actions">
-                <a class="btn btn-wa" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{svg_icon("message")}{esc(s["wa_label"])}</a>
+                <a class="btn btn-wa" {wa_attrs(s["wa_msg"])}>{svg_icon("message")}{esc(s["wa_label"])}</a>
                 <a class="btn btn-outline" href="mailto:{EMAIL}">{svg_icon("mail")}{EMAIL}</a>
                 <a class="btn btn-outline" href="/landing-id">{esc(s["home_label"])}{svg_icon("arrowRight")}</a>
             </div>
@@ -1184,7 +1179,6 @@ def build_maintenance():
         f"<li>{svg_icon('check')}<span><strong>{esc(title)}</strong><br>{esc(desc)}</span></li>"
         for title, desc in m["items"]
     )
-    wa_href = wa_link(COMMON["id"]["wa_default_msg"])
     body = f'''<section class="error-page">
         <div class="container">
             <span class="badge badge-request">{esc(m["badge"])}</span>
@@ -1199,7 +1193,7 @@ def build_maintenance():
                 <p class="panel-note">{esc(m["note"])}</p>
             </div>
             <div class="error-actions">
-                <a class="btn btn-wa" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{svg_icon("message")}{esc(m["wa_label"])}</a>
+                <a class="btn btn-wa" {wa_attrs(COMMON["id"]["wa_default_msg"])}>{svg_icon("message")}{esc(m["wa_label"])}</a>
                 <a class="btn btn-outline" href="mailto:{EMAIL}">{svg_icon("mail")}{esc(m["mail_label"])}</a>
                 <a class="btn btn-outline" href="/">{esc(m["back_label"])}{svg_icon("arrowRight")}</a>
             </div>

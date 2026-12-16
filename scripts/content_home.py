@@ -302,7 +302,7 @@ HOME = {
                 ),
                 (
                     "How do we start?",
-                    'Email <a href="mailto:hello@nexwave.tech">hello@nexwave.tech</a>, message us on <a href="https://wa.me/6285624538522" target="_blank" rel="noopener noreferrer">WhatsApp</a>, or fill in the contact form below. We reply with next steps and a short scoping call.',
+                    'Email <a href="mailto:hello@nexwave.tech">hello@nexwave.tech</a>, message us on <a href="#" data-wa="1">WhatsApp</a>, or fill in the contact form below. We reply with next steps and a short scoping call.',
                 ),
             ],
         },
@@ -473,7 +473,7 @@ HOME = {
                 ),
                 (
                     "Bagaimana cara memulai?",
-                    'Kirim email ke <a href="mailto:hello@nexwave.tech">hello@nexwave.tech</a>, chat lewat <a href="https://wa.me/6285624538522" target="_blank" rel="noopener noreferrer">WhatsApp</a>, atau isi form kontak di bawah. Kami membalas dengan langkah berikutnya dan sesi pengecekan singkat.',
+                    'Kirim email ke <a href="mailto:hello@nexwave.tech">hello@nexwave.tech</a>, chat lewat <a href="#" data-wa="1">WhatsApp</a>, atau isi form kontak di bawah. Kami membalas dengan langkah berikutnya dan sesi pengecekan singkat.',
                 ),
             ],
         },

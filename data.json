@@ -163,28 +163,28 @@
         },
         {
             "id": "lms-cbt",
-            "title": "LMS Modular & CBT",
-            "badge": "Ready",
-            "badge_id": "Siap",
+            "title": "NexWave Edu: CAT CPNS & Modular LMS",
+            "badge": "Live",
+            "badge_id": "Live",
             "category": "enterprise",
-            "description": "Modular learning platform with anti-cheat Computer-Based Testing (CBT), question randomization, QR attendance, and automated digital certificates.",
-            "description_id": "Platform LMS modular dengan ujian daring CBT anti-kecurangan, acak soal, presensi QR, dan sertifikat kelulusan digital otomatis.",
+            "description": "Modular learning and Computer-Based Testing (CBT) platform featuring CAT CPNS SKD simulations, AI-assisted explanations, anti-cheat exam locks, QR attendance, and automated digital certificates.",
+            "description_id": "Platform LMS modular dan ujian daring CBT untuk simulasi CAT CPNS SKD, pembahasan soal berbasis AI, sistem ujian anti-kecurangan, presensi QR, dan sertifikat digital otomatis.",
             "features": [
-                "28 Switchable Modules",
-                "Anti-Cheat CBT Engine",
-                "Auto QR Certificates",
-                "Full White-Label"
+                "CAT CPNS SKD Simulation & Timer",
+                "AI Question Review & Analytics",
+                "Anti-Cheat CBT Engine & 28 Modules",
+                "Auto QR Certificates & White-Label"
             ],
             "features_id": [
-                "28 Modul Fleksibel",
-                "Engine CBT Anti-Cheat",
-                "Sertifikat QR Otomatis",
-                "White-Label Penuh"
+                "Simulasi CAT CPNS SKD & Timer",
+                "Pembahasan Soal & Analitik AI",
+                "Engine CBT Anti-Cheat & 28 Modul",
+                "Sertifikat QR Otomatis & White-Label"
             ],
             "icon": "lms",
-            "link": "action:wa_product",
-            "buttonText": "Request Live Demo",
-            "buttonText_id": "Minta Demo Sistem",
+            "link": "https://edu.nexwave.tech",
+            "buttonText": "Open Live App",
+            "buttonText_id": "Buka Aplikasi Live",
             "comingSoon": false
         },
         {

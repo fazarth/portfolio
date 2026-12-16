@@ -4,7 +4,7 @@ import html
 import json
 from urllib.parse import quote
 
-from content_home import COMMON, EMAIL, HOME, NAV, NEYY, WA_NUMBER
+from content_home import COMMON, EMAIL, HOME, NAV, NEYY
 from content_services import SERVICES, SERVICE_SLUGS
 
 SITE = "https://www.nexwave.tech"
@@ -88,16 +88,14 @@ def svg_icon(name, cls="icon"):
 
 def brand_mark():
     return (
-        '<span class="brand-mark" aria-hidden="true">'
-        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
-        'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M3 16V8l4.5 4L12 6l4.5 6L21 8v8"/></svg></span>'
+        '<img class="brand-logo" src="/assets/logo-small.png" alt="" '
+        'width="52" height="28" decoding="async">'
     )
 
 
-def wa_link(message=None):
-    base = f"https://wa.me/{WA_NUMBER}"
-    return base + ("?text=" + quote(message) if message else "")
+def wa_attrs(message=None):
+    msg_attr = f' data-wa-msg="{esc(message)}"' if message else ""
+    return f'href="#" data-wa="1"{msg_attr}'
 
 
 def head(
@@ -150,8 +148,9 @@ def head(
     <meta name="twitter:title" content="{esc(title)}">
     <meta name="twitter:description" content="{esc(desc)}">
     <meta name="twitter:image" content="{OG_IMAGE}">
-    <link rel="icon" href="/assets/favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="/assets/logo-small.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=2">
+    <link rel="icon" href="/assets/favicon.ico?v=2" sizes="any">
+    <link rel="apple-touch-icon" href="/assets/favicon.png?v=2">
     <link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
     <script src="/js/site.js" defer></script>{ld_html}'''
@@ -218,6 +217,7 @@ def footer(lang):
         f'<li><a href="https://talkozy.web.id" target="_blank" rel="noopener noreferrer">Talkozy</a></li>'
         f'<li><a href="https://hematin.biz.id" target="_blank" rel="noopener noreferrer">Hematin</a></li>'
         f'<li><a href="https://team.nexwave.tech" target="_blank" rel="noopener noreferrer">NexWaveTeam</a></li>'
+        f'<li><a href="https://edu.nexwave.tech" target="_blank" rel="noopener noreferrer">NexWave Edu</a></li>'
         f'<li><a href="{home_href}#products">Enterprise WMS</a></li>'
         f'<li><a href="{home_href}#products">Resto &amp; Cafe POS</a></li>'
         f'<li><a href="{home_href}#products">{esc(c["footer_all_projects"])}</a></li>'
@@ -272,12 +272,11 @@ def footer(lang):
 
 def floating_actions(lang):
     c = COMMON[lang]
-    wa_href = wa_link(c["wa_default_msg"])
     return f'''<div class="floating-actions" id="floatingActions">
         <button class="fab fab-nexy" type="button" data-open-nexy aria-haspopup="dialog" aria-label="{esc(c["nexy_aria"])}">
             {svg_icon("sparkles")}<span class="fab-label">{esc(c["floating_nexy"])}</span>
         </button>
-        <a class="fab fab-wa" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer" aria-label="{esc(c["wa_aria"])}">
+        <a class="fab fab-wa" {wa_attrs(c["wa_default_msg"])} aria-label="{esc(c["wa_aria"])}">
             {svg_icon("message")}<span class="fab-label">{esc(c["floating_wa"])}</span>
         </a>
     </div>'''
@@ -286,7 +285,6 @@ def floating_actions(lang):
 def nexy_dialog(lang):
     n = NEYY[lang]
     c = COMMON[lang]
-    wa_href = wa_link(c["wa_default_msg"])
     return f'''<dialog class="nexy-dialog" id="nexyDialog" aria-labelledby="nexyTitle" aria-describedby="nexySubtitle">
         <div class="nexy-shell">
             <div class="nexy-head">
@@ -340,7 +338,7 @@ def nexy_dialog(lang):
                     <div class="nexy-lead-status" id="nexyLeadStatus" role="status" aria-live="polite" hidden></div>
                     <div class="nexy-lead-actions">
                         <button class="btn btn-primary btn-sm" id="nexySendLead" type="button">{esc(n["lead_submit"])}</button>
-                        <a class="btn btn-wa btn-sm" id="nexyWaBtn" href="{esc(wa_href)}" target="_blank" rel="noopener noreferrer">{svg_icon("message")}{esc(n["lead_wa_btn"])}</a>
+                        <a class="btn btn-wa btn-sm" id="nexyWaBtn" {wa_attrs(c["wa_default_msg"])}>{svg_icon("message")}{esc(n["lead_wa_btn"])}</a>
                     </div>
                 </div>
                 <form class="nexy-form" id="nexyForm" novalidate>

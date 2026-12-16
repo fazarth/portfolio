@@ -1,7 +1,7 @@
 """Privacy Policy and Terms of Service copy (EN + ID)."""
 
 _MAIL = '<a href="mailto:hello@nexwave.tech">hello@nexwave.tech</a>'
-_WA = '<a href="https://wa.me/6285624538522" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
+_WA = '<a href="#" data-wa="1">WhatsApp</a>'
 
 LEGAL = {
     "privacy": {

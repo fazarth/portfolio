@@ -7,7 +7,10 @@
 
     var LANG = document.documentElement.lang === 'id' ? 'id' : 'en';
     var API_BASE = 'https://quote.nexwave-tech.my.id';
-    var WA_NUMBER = '6285624538522';
+    var _WA_PARTS = [54, 50, 56, 53, 54, 50, 52, 53, 51, 56, 53, 50, 50];
+    function getSecurePhone() {
+        return _WA_PARTS.map(function (c) { return String.fromCharCode(c); }).join('');
+    }
 
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var PHONE_RE = /^\+?[0-9][0-9\s\-().]{6,19}$/;
@@ -150,7 +153,23 @@
     }
 
     function waLink(text) {
-        return 'https://wa.me/' + WA_NUMBER + (text ? '?text=' + encodeURIComponent(text) : '');
+        return 'https://wa.me/' + getSecurePhone() + (text ? '?text=' + encodeURIComponent(text) : '');
+    }
+
+    function defaultWaMsg() {
+        return LANG === 'id'
+            ? 'Halo NexWave Tech, saya ingin konsultasi gratis mengenai kebutuhan software atau AI untuk bisnis saya.'
+            : 'Hello NexWave Tech, I would like a free consultation about a software or AI project for my business.';
+    }
+
+    function initSecureWa() {
+        document.addEventListener('click', function (e) {
+            var link = e.target && e.target.closest ? e.target.closest('a[data-wa]') : null;
+            if (!link) return;
+            e.preventDefault();
+            var msg = link.getAttribute('data-wa-msg') || defaultWaMsg();
+            window.open(waLink(msg), '_blank', 'noopener,noreferrer');
+        });
     }
 
     function fetchWithTimeout(url, options, timeoutMs) {
@@ -346,23 +365,20 @@
                 var feats = (LANG === 'id' ? (p.features_id || p.features) : p.features) || [];
                 var buttonText = escapeHtml(LANG === 'id' ? (p.buttonText_id || p.buttonText) : p.buttonText);
                 var rawLink = String(p.link || '');
-                var href;
-                var external = true;
+                var linkAttrs;
                 if (rawLink.indexOf('action:wa_product') === 0) {
-                    href = waLink(STR.waDemo(p.title));
+                    linkAttrs = 'href="#" data-wa="1" data-wa-msg="' + escapeHtml(STR.waDemo(p.title)) + '"';
                 } else if (rawLink.indexOf('action:wa') === 0) {
-                    href = waLink(STR.waCustom);
+                    linkAttrs = 'href="#" data-wa="1" data-wa-msg="' + escapeHtml(STR.waCustom) + '"';
                 } else {
-                    href = safeUrl(rawLink);
+                    linkAttrs = 'href="' + safeUrl(rawLink) + '"' + (p.comingSoon ? '' : ' target="_blank" rel="noopener noreferrer"');
                 }
                 var isRequest = String(p.badge || '').toLowerCase() === 'request';
                 var ribbon = p.featured ? '<span class="badge badge-request">' + escapeHtml(STR.ribbon) + '</span>' : '';
                 var featuresHtml = feats.map(function (f) {
                     return '<li>' + ICONS.check + '<span>' + escapeHtml(f) + '</span></li>';
                 }).join('');
-                var attrs = p.comingSoon
-                    ? ' aria-disabled="true" tabindex="-1"'
-                    : (external ? ' target="_blank" rel="noopener noreferrer"' : '');
+                var disabledAttr = p.comingSoon ? ' aria-disabled="true" tabindex="-1"' : '';
                 return '<article class="product-card">' +
                     '<div class="product-card-top">' +
                         '<div class="product-icon" aria-hidden="true">' + iconFor(p.icon) + '</div>' +
@@ -374,7 +390,7 @@
                         '<ul class="product-features">' + featuresHtml + '</ul>' +
                     '</div>' +
                     (ribbon ? '<div class="p-ribbon">' + ribbon + '</div>' : '') +
-                    '<a href="' + href + '" class="btn ' + (isRequest ? 'btn-outline' : 'btn-primary') + '"' + attrs + '>' + buttonText + '</a>' +
+                    '<a ' + linkAttrs + ' class="btn ' + (isRequest ? 'btn-outline' : 'btn-primary') + '"' + disabledAttr + '>' + buttonText + '</a>' +
                 '</article>';
             }).join('');
         }
@@ -547,7 +563,12 @@
         }
 
         function updateWaLink() {
-            if (el.waBtn) el.waBtn.href = waLink(buildWaSummary());
+            if (!el.waBtn) return;
+            el.waBtn.setAttribute('href', '#');
+            el.waBtn.setAttribute('data-wa', '1');
+            el.waBtn.setAttribute('data-wa-msg', buildWaSummary());
+            el.waBtn.removeAttribute('target');
+            el.waBtn.removeAttribute('rel');
         }
 
         function showLeadStatus(text, isError) {
@@ -866,6 +887,7 @@
     }
 
     function init() {
+        initSecureWa();
         initNav();
         initActiveNav();
         initPortfolio();
